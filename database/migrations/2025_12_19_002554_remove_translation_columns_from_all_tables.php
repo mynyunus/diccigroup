@@ -12,32 +12,80 @@ return new class extends Migration
     public function up(): void
     {
         // Remove translation columns from news table
-        Schema::table('news', function (Blueprint $table) {
-            $table->dropColumn('title_translations');
-            $table->dropColumn('excerpt_translations');
-            $table->dropColumn('content_translations');
-        });
+        if (Schema::hasTable('news')) {
+            Schema::table('news', function (Blueprint $table) {
+                $columnsToDrop = [];
+                if (Schema::hasColumn('news', 'title_translations')) {
+                    $columnsToDrop[] = 'title_translations';
+                }
+                if (Schema::hasColumn('news', 'excerpt_translations')) {
+                    $columnsToDrop[] = 'excerpt_translations';
+                }
+                if (Schema::hasColumn('news', 'content_translations')) {
+                    $columnsToDrop[] = 'content_translations';
+                }
+                if (!empty($columnsToDrop)) {
+                    $table->dropColumn($columnsToDrop);
+                }
+            });
+        }
 
         // Remove translation columns from products table
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropColumn('name_translations');
-            $table->dropColumn('description_translations');
-            $table->dropColumn('intro_translations');
-            $table->dropColumn('features_translations');
-        });
+        if (Schema::hasTable('products')) {
+            Schema::table('products', function (Blueprint $table) {
+                $columnsToDrop = [];
+                if (Schema::hasColumn('products', 'name_translations')) {
+                    $columnsToDrop[] = 'name_translations';
+                }
+                if (Schema::hasColumn('products', 'description_translations')) {
+                    $columnsToDrop[] = 'description_translations';
+                }
+                if (Schema::hasColumn('products', 'intro_translations')) {
+                    $columnsToDrop[] = 'intro_translations';
+                }
+                if (Schema::hasColumn('products', 'features_translations')) {
+                    $columnsToDrop[] = 'features_translations';
+                }
+                if (!empty($columnsToDrop)) {
+                    $table->dropColumn($columnsToDrop);
+                }
+            });
+        }
 
         // Remove translation columns from subsidiary_services table
-        Schema::table('subsidiary_services', function (Blueprint $table) {
-            $table->dropColumn('name_translations');
-            $table->dropColumn('description_translations');
-        });
+        if (Schema::hasTable('subsidiary_services')) {
+            Schema::table('subsidiary_services', function (Blueprint $table) {
+                $columnsToDrop = [];
+                if (Schema::hasColumn('subsidiary_services', 'name_translations')) {
+                    $columnsToDrop[] = 'name_translations';
+                }
+                if (Schema::hasColumn('subsidiary_services', 'description_translations')) {
+                    $columnsToDrop[] = 'description_translations';
+                }
+                if (!empty($columnsToDrop)) {
+                    $table->dropColumn($columnsToDrop);
+                }
+            });
+        }
 
         // Remove translation columns from team_members table
-        Schema::table('team_members', function (Blueprint $table) {
-            $table->dropColumn('name_translations');
-            $table->dropColumn('position_translations');
-            $table->dropColumn('description_translations');
-        });
+        if (Schema::hasTable('team_members')) {
+            Schema::table('team_members', function (Blueprint $table) {
+                $columnsToDrop = [];
+                if (Schema::hasColumn('team_members', 'name_translations')) {
+                    $columnsToDrop[] = 'name_translations';
+                }
+                if (Schema::hasColumn('team_members', 'position_translations')) {
+                    $columnsToDrop[] = 'position_translations';
+                }
+                if (Schema::hasColumn('team_members', 'description_translations')) {
+                    $columnsToDrop[] = 'description_translations';
+                }
+                if (!empty($columnsToDrop)) {
+                    $table->dropColumn($columnsToDrop);
+                }
+            });
+        }
     }
 
     /**
