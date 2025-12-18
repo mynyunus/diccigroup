@@ -1,59 +1,264 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dicci Group Sdn Bhd - Corporate Website
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website korporat untuk Dicci Group Sdn Bhd, syarikat Malaysia yang mengkhususkan dalam produk kesihatan berasaskan Timur Tengah.
 
-## About Laravel
+## 📋 Tentang Projek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Dicci Group merupakan syarikat Malaysia yang telah diasaskan oleh Zaid Ameer pada tahun 2019. Website ini dibina untuk mempromosikan produk kesihatan berasaskan Timur Tengah seperti Jus Arabic Gold, Arabic Gold Massage, Kurma Mariami dan banyak lagi.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Ciri-Ciri Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Frontend
+- ✅ **Responsive Design** - Mobile, tablet & desktop friendly
+- ✅ **Modern UI/UX** - Design yang menarik dengan Tailwind CSS
+- ✅ **Loading Screen** - Animated loading screen dengan progress bar
+- ✅ **Smooth Animations** - Scroll animations dan hover effects
+- ✅ **SEO Optimized** - Meta tags, structured data ready
 
-## Learning Laravel
+### Pages
+- 🏠 **Homepage** - Hero section, stats, featured content
+- 📖 **About Us** - Tentang syarikat dan sejarah
+- 🛍️ **Services** - Produk & perkhidmatan anak syarikat
+- 👥 **Team** - Pasukan dan ahli kumpulan
+- 💼 **Career** - Peluang kerjaya
+- 📰 **News/Blog** - Berita dan kemas kini
+- 📞 **Contact** - Contact form dengan file upload & reCAPTCHA
+- 🏢 **Subsidiary Pages** - Detail pages untuk setiap anak syarikat
+- 🛒 **Product Pages** - Sales pages untuk setiap produk
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Admin Panel (Filament)
+- 🔐 **Admin Login** - Secure admin authentication
+- 📧 **Contact Messages** - Manage customer messages dengan attachment support
+- 📰 **News Management** - Create, edit, delete news articles
+- 🛍️ **Product Management** - Manage products dengan images
+- 🏢 **Subsidiary Management** - Manage subsidiary services
+- 👥 **Team Management** - Manage team members
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Security & Features
+- 🛡️ **reCAPTCHA v2** - Anti-spam protection untuk contact form
+- 📎 **File Upload** - Support untuk attachments (images, PDFs)
+- ⏰ **Malaysia Timezone** - Semua dates menggunakan Asia/Kuala_Lumpur
+- ✅ **Auto-read Messages** - Messages auto-mark sebagai read bila admin buka
 
-## Laravel Sponsors
+## 🛠️ Tech Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Backend
+- **Laravel 12** - PHP Framework
+- **Filament 3** - Admin Panel
+- **SQLite** - Database (boleh tukar ke MySQL/PostgreSQL)
 
-### Premium Partners
+### Frontend
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Vite** - Build tool
+- **Vanilla JavaScript** - No framework dependencies
+- **Blade Templates** - Laravel templating engine
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Key Packages
+- `filament/filament` - Admin panel
+- `laravel/framework` - Core framework
 
-## Contributing
+## 🚀 Installation
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Prerequisites
+- PHP 8.2 atau lebih tinggi
+- Composer
+- Node.js & npm
+- SQLite (atau MySQL/PostgreSQL)
 
-## Code of Conduct
+### Setup Steps
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Clone repository**
+   ```bash
+   git clone <repository-url>
+   cd diccigroup
+   ```
 
-## Security Vulnerabilities
+2. **Install PHP dependencies**
+   ```bash
+   composer install
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. **Setup environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-## License
+4. **Configure database** (dalam `.env`)
+   ```env
+   DB_CONNECTION=sqlite
+   # atau
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=diccigroup
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. **Run migrations**
+   ```bash
+   php artisan migrate
+   ```
+
+6. **Seed database** (optional)
+   ```bash
+   php artisan db:seed
+   ```
+
+7. **Install Node dependencies**
+   ```bash
+   npm install
+   ```
+
+8. **Build assets**
+   ```bash
+   npm run build
+   ```
+
+9. **Create storage link**
+   ```bash
+   php artisan storage:link
+   ```
+
+10. **Run development server**
+    ```bash
+    php artisan serve
+    ```
+
+11. **Access website**
+    - Website: `http://127.0.0.1:8000`
+    - Admin Panel: `http://127.0.0.1:8000/admin`
+
+## 🔐 Admin Panel Access
+
+**URL**: `http://127.0.0.1:8000/admin`
+
+**Default Credentials**:
+- Email: `admin@diccigroup.local`
+- Password: `password`
+
+> ⚠️ **Penting**: Tukar password selepas first login untuk production!
+
+## ⚙️ Configuration
+
+### reCAPTCHA Setup
+
+Untuk mengaktifkan reCAPTCHA pada contact form:
+
+1. Dapatkan API keys dari [Google reCAPTCHA](https://www.google.com/recaptcha/admin/create)
+2. Tambah dalam `.env`:
+   ```env
+   RECAPTCHA_SITE_KEY=your_site_key_here
+   RECAPTCHA_SECRET_KEY=your_secret_key_here
+   ```
+3. Clear cache:
+   ```bash
+   php artisan config:clear
+   ```
+
+> 📝 **Note**: Jika keys tidak ditetapkan, reCAPTCHA tidak akan muncul (untuk development)
+
+### Timezone
+
+Timezone telah ditetapkan kepada **Asia/Kuala_Lumpur** dalam `config/app.php`.
+
+## 📁 Project Structure
+
+```
+diccigroup/
+├── app/
+│   ├── Filament/Resources/    # Admin panel resources
+│   ├── Http/Controllers/      # Controllers
+│   └── Models/                 # Eloquent models
+├── database/
+│   ├── migrations/             # Database migrations
+│   └── seeders/                # Database seeders
+├── public/
+│   ├── img/                    # Images
+│   └── storage/                # Uploaded files
+├── resources/
+│   ├── css/                    # Styles
+│   ├── js/                     # JavaScript
+│   └── views/                  # Blade templates
+└── routes/
+    └── web.php                 # Web routes
+```
+
+## 📄 Pages & Routes
+
+| Route | URL | Description |
+|-------|-----|-------------|
+| Home | `/` | Laman utama |
+| About | `/about` | Tentang kami |
+| Services | `/services` | Produk & perkhidmatan |
+| Team | `/team` | Pasukan kami |
+| Career | `/career` | Peluang kerjaya |
+| News | `/news` | Senarai berita |
+| News Detail | `/news/{slug}` | Detail berita |
+| Contact | `/contact` | Hubungi kami |
+| Subsidiaries | `/subsidiari/{name}` | Detail anak syarikat |
+| Products | `/produk/{name}` | Detail produk |
+
+## 🔗 Social Media Links
+
+- **Facebook**: [https://www.facebook.com/diccihqofficial](https://www.facebook.com/diccihqofficial)
+- **Instagram**: [https://www.instagram.com/diccihq/](https://www.instagram.com/diccihq/)
+- **TikTok**: [https://www.tiktok.com/@arabicgoldhq](https://www.tiktok.com/@arabicgoldhq)
+
+## 📚 Documentation
+
+Untuk dokumentasi lengkap tentang admin panel, sila rujuk [ADMIN_DOCS.md](./ADMIN_DOCS.md)
+
+## 🎨 Design System
+
+### Colors
+- **Primary**: `#0A3D45` (Dark Teal)
+- **Primary Dark**: `#072a30`
+- **Accent**: `#D6B467` (Gold)
+- **Text**: `#1e293b` (Slate)
+
+### Typography
+- **Font**: Inter (Google Fonts)
+- **Arabic Fonts**: Cairo, Amiri (untuk loading screen)
+
+## 🛠️ Development
+
+### Build Assets
+```bash
+npm run build
+```
+
+### Watch Assets (Development)
+```bash
+npm run dev
+```
+
+### Run Tests
+```bash
+php artisan test
+```
+
+### Clear Cache
+```bash
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+```
+
+## 📝 License
+
+Proprietary - Dicci Group Sdn Bhd
+
+## 👨‍💻 Developer
+
+Developed by [Yunus Najahuddin](https://www.facebook.com/yunusnajahuddin)
+
+---
+
+**Dicci Group Sdn Bhd**  
+201901040762 (1350092-M)  
+No.15, Tingkat Atas, Jalan Keladan Indah 1/2,  
+Taman Keladan Indah, 28000 Temerloh, Malaysia
+
+© 2024 Dicci Group Sdn Bhd. Hak cipta terpelihara.
