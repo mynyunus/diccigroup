@@ -31,20 +31,37 @@ class TeamMemberResource extends Resource
             ->schema([
                 Forms\Components\Section::make('Maklumat Utama')
                     ->schema([
-                        Forms\Components\TextInput::make('name')
-                            ->label('Nama')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('position')
-                            ->label('Jawatan')
-                            ->required()
-                            ->maxLength(255),
-                        Forms\Components\Textarea::make('description')
-                            ->label('Penerangan')
-                            ->rows(3)
-                            ->columnSpanFull(),
+                        Forms\Components\Tabs::make('LanguageTabs')
+                            ->tabs([
+                                Forms\Components\Tabs\Tab::make('Bahasa Malaysia')
+                                    ->schema([
+                                        Forms\Components\TextInput::make('name')
+                                            ->label('Nama')
+                                            ->required()
+                                            ->maxLength(255),
+                                        Forms\Components\TextInput::make('position')
+                                            ->label('Jawatan')
+                                            ->required()
+                                            ->maxLength(255),
+                                        Forms\Components\Textarea::make('description')
+                                            ->label('Penerangan')
+                                            ->rows(3),
+                                    ]),
+                                Forms\Components\Tabs\Tab::make('English')
+                                    ->schema([
+                                        Forms\Components\TextInput::make('name_en')
+                                            ->label('Name (English)')
+                                            ->maxLength(255),
+                                        Forms\Components\TextInput::make('position_en')
+                                            ->label('Position (English)')
+                                            ->maxLength(255),
+                                        Forms\Components\Textarea::make('description_en')
+                                            ->label('Description (English)')
+                                            ->rows(3),
+                                    ]),
+                            ]),
                     ])
-                    ->columns(2),
+                    ->columns(1),
                 Forms\Components\Section::make('Paparan')
                     ->schema([
                         Forms\Components\FileUpload::make('image')

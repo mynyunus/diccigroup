@@ -12,7 +12,7 @@
                     </div>
                 </div>
                 <p class="text-white/70 text-sm leading-relaxed mb-3" style="opacity: 1 !important;">
-                    Syarikat Malaysia yang mengkhususkan dalam produk kesihatan berasaskan Timur Tengah. Kami komited untuk membawa kualiti terbaik kepada pelanggan kami.
+                    {{ __('footer.company_description') }}
                 </p>
                 <div class="bg-white/5 rounded-lg p-3 mb-3" style="opacity: 1 !important;">
                     <p class="text-white/90 text-xs font-medium mb-1">Dicci Group Sdn Bhd</p>
@@ -40,37 +40,37 @@
             <!-- Quick Links -->
             <div class="footer-section animate-on-scroll fade-in delay-100">
                 <h4 class="text-white font-semibold text-base mb-5 relative pb-2">
-                    Pautan Pantas
+                    {{ __('footer.quick_links') }}
                     <span class="absolute bottom-0 left-0 w-10 h-0.5 bg-[#D6B467]"></span>
                 </h4>
                 <ul class="space-y-2.5 footer-links">
-                    <li class="footer-link-item"><a href="{{ route('home') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Laman Utama</a></li>
-                    <li class="footer-link-item"><a href="{{ route('about') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Tentang Kami</a></li>
-                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Produk & Perkhidmatan</a></li>
-                    <li class="footer-link-item"><a href="{{ route('team') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Pasukan Kami</a></li>
-                    <li class="footer-link-item"><a href="{{ route('career') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Kerjaya</a></li>
-                    <li class="footer-link-item"><a href="{{ route('news.index') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Berita</a></li>
+                    <li class="footer-link-item"><a href="{{ route('home') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('common.nav.home') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('about') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('common.nav.about') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('common.nav.services') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('team') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('common.nav.team') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('career') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('common.nav.career') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('news.index') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('common.nav.news') }}</a></li>
                 </ul>
             </div>
 
             <!-- Products -->
             <div class="footer-section animate-on-scroll fade-in delay-200">
                 <h4 class="text-white font-semibold text-base mb-5 relative pb-2">
-                    Produk Kami
+                    {{ __('footer.our_products') }}
                     <span class="absolute bottom-0 left-0 w-10 h-0.5 bg-[#D6B467]"></span>
                 </h4>
                 <ul class="space-y-2.5 footer-links">
-                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Jus Arabic Gold</a></li>
-                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Arabic Gold Massage</a></li>
-                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Kurma Mariami</a></li>
-                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">Produk Lain (Coming Soon)</a></li>
+                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('footer.products.jus_arabic_gold') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('footer.products.arabic_gold_massage') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('footer.products.kurma_mariami') }}</a></li>
+                    <li class="footer-link-item"><a href="{{ route('services') }}" class="footer-link text-white/70 hover:text-[#D6B467] transition-all duration-300 hover:translate-x-1 inline-block text-sm">{{ __('footer.products.other_products') }}</a></li>
                 </ul>
             </div>
 
             <!-- Contact Info -->
             <div class="footer-section animate-on-scroll fade-in delay-300">
                 <h4 class="text-white font-semibold text-base mb-5 relative pb-2">
-                    Hubungi Kami
+                    {{ __('footer.contact_us') }}
                     <span class="absolute bottom-0 left-0 w-10 h-0.5 bg-[#D6B467]"></span>
                 </h4>
                 <ul class="space-y-3 footer-links">
@@ -101,14 +101,19 @@
             </div>
         </div>
 
-        <!-- Copyright Section -->
+        <!-- Language Switcher & Copyright Section -->
         <div class="border-t border-white/10 pt-6 footer-copyright animate-on-scroll fade-in">
+            <div class="flex flex-col items-center gap-4 mb-4">
+                <div class="bg-white/5 rounded-lg px-4 py-2 backdrop-blur-sm border border-white/10">
+                    <x-language-switcher :footer="true" />
+                </div>
+            </div>
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                 <p class="text-white/60 text-sm text-center md:text-left">
-                    &copy; {{ date('Y') }} Dicci Group Sdn Bhd. Hak cipta terpelihara.
+                    &copy; {{ date('Y') }} Dicci Group Sdn Bhd. {{ __('footer.copyright') }}
                 </p>
                 <p class="text-white/50 text-xs text-center md:text-right">
-                    Develop by <a href="https://www.facebook.com/yunusnajahuddin" target="_blank" rel="noopener noreferrer" class="text-[#D6B467] hover:text-[#e8c885] transition-colors duration-300 font-medium">Yunus Najahuddin</a>
+                    {{ __('footer.developed_by') }} <a href="https://www.facebook.com/yunusnajahuddin" target="_blank" rel="noopener noreferrer" class="text-[#D6B467] hover:text-[#e8c885] transition-colors duration-300 font-medium">Yunus Najahuddin</a>
                 </p>
             </div>
         </div>

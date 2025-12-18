@@ -2,6 +2,25 @@ import './bootstrap';
 
 // Loading Screen - Homepage Only
 (function() {
+    // Cookie helper functions
+    function getCookie(name) {
+        const value = `; ${document.cookie}`;
+        const parts = value.split(`; ${name}=`);
+        if (parts.length === 2) return parts.pop().split(';').shift();
+        return null;
+    }
+    
+    function setCookie(name, value, minutes) {
+        const date = new Date();
+        date.setTime(date.getTime() + (minutes * 60 * 1000));
+        const expires = `expires=${date.toUTCString()}`;
+        document.cookie = `${name}=${value}; ${expires}; path=/; SameSite=Lax`;
+    }
+    
+    // Check if loading screen should be shown (cookie check)
+    const loadingScreenCookie = getCookie('loading_screen_shown');
+    const shouldShowLoading = !loadingScreenCookie; // Show if cookie doesn't exist
+    
     // Check if current page is homepage
     const isHomepage = window.location.pathname === '/' || window.location.pathname === '/home';
     
@@ -36,6 +55,114 @@ import './bootstrap';
             footer.classList.add('homepage-content-visible');
         }
         return;
+    }
+    
+    // Skip loading screen if cookie exists (within 5 minutes)
+    if (!shouldShowLoading) {
+        if (loadingScreen) {
+            loadingScreen.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+        // Ensure content is visible immediately
+        const main = document.querySelector('main');
+        const header = document.querySelector('header');
+        const footer = document.querySelector('footer');
+        
+        if (main) {
+            main.classList.remove('homepage-content-hidden');
+            main.classList.add('homepage-content-visible');
+        }
+        if (header) {
+            header.classList.remove('homepage-content-hidden');
+            header.classList.add('homepage-content-visible');
+        }
+        if (footer) {
+            footer.classList.remove('homepage-content-hidden');
+            footer.classList.add('homepage-content-visible');
+        }
+        // Mark loading screen as complete
+        window.loadingScreenComplete = true;
+        // Check and show pop out (if not shown via loading screen)
+        showPopOut();
+        return;
+    }
+    
+    // Pop Out Handler
+    function showPopOut() {
+        const popOutModal = document.getElementById('pop-out-modal');
+        const popOutOverlay = document.getElementById('pop-out-overlay');
+        const popOutClose = document.getElementById('pop-out-close');
+        const popOutContainer = document.querySelector('.pop-out-container');
+        
+        if (!popOutModal || !popOutOverlay) {
+            // No pop out, proceed with animations
+            window.loadingScreenComplete = true;
+            window.dispatchEvent(new CustomEvent('loadingScreenComplete'));
+            return;
+        }
+        
+        // Check cookie for pop out
+        const popOutCookie = getCookie('pop_out_shown');
+        const shouldShowPopOut = !popOutCookie; // Show if cookie doesn't exist
+        
+        if (!shouldShowPopOut) {
+            // Pop out already shown, proceed with animations
+            window.loadingScreenComplete = true;
+            window.dispatchEvent(new CustomEvent('loadingScreenComplete'));
+            return;
+        }
+        
+        // Show pop out
+        popOutOverlay.classList.remove('hidden');
+        popOutModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        
+        // Animate pop out in
+        setTimeout(() => {
+            popOutOverlay.style.opacity = '1';
+            if (popOutContainer) {
+                popOutContainer.style.transform = 'scale(1)';
+                popOutContainer.style.opacity = '1';
+            }
+        }, 50);
+        
+        // Close button handler
+        function closePopOut() {
+            popOutOverlay.style.opacity = '0';
+            if (popOutContainer) {
+                popOutContainer.style.transform = 'scale(0.95)';
+                popOutContainer.style.opacity = '0';
+            }
+            
+            setTimeout(() => {
+                popOutOverlay.classList.add('hidden');
+                popOutModal.classList.add('hidden');
+                document.body.style.overflow = '';
+                // Set cookie for 5 minutes
+                setCookie('pop_out_shown', 'true', 5);
+                // Now allow homepage animations to start
+                window.loadingScreenComplete = true;
+                window.dispatchEvent(new CustomEvent('loadingScreenComplete'));
+            }, 300);
+        }
+        
+        if (popOutClose) {
+            popOutClose.addEventListener('click', closePopOut);
+        }
+        
+        // Close on overlay click
+        popOutOverlay.addEventListener('click', function(e) {
+            if (e.target === popOutOverlay) {
+                closePopOut();
+            }
+        });
+        
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !popOutModal.classList.contains('hidden')) {
+                closePopOut();
+            }
+        });
     }
     
     // Show loading screen for homepage
@@ -132,10 +259,10 @@ import './bootstrap';
                         loadingScreen.style.display = 'none';
                         // Restore body scroll
                         document.body.style.overflow = '';
-                        // Mark loading screen as complete - allow homepage animations to start
-                        window.loadingScreenComplete = true;
-                        // Trigger custom event to start homepage animations
-                        window.dispatchEvent(new CustomEvent('loadingScreenComplete'));
+                        // Set cookie for 5 minutes to prevent showing loading screen again
+                        setCookie('loading_screen_shown', 'true', 5);
+                        // Check and show pop out after loading screen
+                        showPopOut();
                     }, 500);
                 }, 300);
             }

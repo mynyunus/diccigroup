@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Berita')
-@section('description', 'Kemas kini terkini, pengumuman, dan berita dari Dicci Group Sdn Bhd.')
+@section('title', __('pages.news.title'))
+@section('description', __('pages.news.description'))
 
 @section('content')
     <section class="bg-gradient-to-br from-[#0A3D45]/10 via-white to-slate-50 bg-pattern relative overflow-hidden">
@@ -12,14 +12,14 @@
         <div class="container mx-auto px-4 lg:px-6 py-20 relative z-10">
             <div class="max-w-3xl mb-14">
                 <p class="text-sm font-semibold text-[#D6B467] mb-4 uppercase tracking-wide">
-                    Berita & Kemas Kini
+                    {{ __('pages.news.subtitle') }}
                 </p>
                 <h1 class="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-tight relative pb-4 inline-block">
-                    Berita Terkini
+                    {{ __('pages.news.main_title') }}
                     <span class="absolute bottom-0 left-0 w-20 h-1 bg-[#D6B467] rounded-full"></span>
                 </h1>
                 <p class="text-slate-600 text-base lg:text-lg leading-relaxed">
-                    Ikuti perkembangan terkini, pengumuman penting, dan berita terbaru dari Dicci Group Sdn Bhd.
+                    {{ __('pages.news.main_description') }}
                 </p>
             </div>
 
@@ -31,8 +31,8 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                             </svg>
                         </div>
-                        <h3 class="text-xl font-semibold text-slate-900 mb-2">Tiada Berita Buat Masa Ini</h3>
-                        <p class="text-slate-600">Sila layari semula tidak lama lagi untuk kemas kini terkini.</p>
+                        <h3 class="text-xl font-semibold text-slate-900 mb-2">{{ __('pages.news.no_news_title') }}</h3>
+                        <p class="text-slate-600">{{ __('pages.news.no_news_description') }}</p>
                     </div>
                 </div>
             @else
@@ -56,15 +56,15 @@
                                 </div>
                                 <h2 class="font-bold text-xl text-slate-900 mb-3 group-hover:text-[#0A3D45] transition-colors">
                                     <a href="{{ route('news.show', $item->slug) }}" class="hover:text-[#D6B467] transition-colors">
-                                        {{ $item->title }}
+                                        {{ $item->getTranslated('title') }}
                                     </a>
                                 </h2>
                                 <p class="text-sm text-slate-600 mb-5 flex-1 leading-relaxed">
-                                    {{ $item->excerpt }}
+                                    {{ $item->getTranslated('excerpt') }}
                                 </p>
                                 <a href="{{ route('news.show', $item->slug) }}"
                                    class="inline-flex items-center text-sm font-semibold text-[#D6B467] hover:text-[#0A3D45] group/link transition-colors">
-                                    Baca selanjutnya
+                                    {{ __('pages.news.read_more') }}
                                     <svg class="ml-2 h-4 w-4 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                               d="M9 5l7 7-7 7" />

@@ -78,9 +78,11 @@ return [
     |
     */
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'locale' => env('APP_LOCALE', 'ms'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+
+    'locales' => ['ms', 'en'],
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

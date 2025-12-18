@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Hubungi Kami')
-@section('description', 'Hubungi Dicci Group Sdn Bhd untuk maklumat lanjut tentang produk kesihatan kami.')
+@section('title', __('pages.contact.title'))
+@section('description', __('pages.contact.description'))
 
 @section('content')
     <section class="bg-gradient-to-br from-[#0A3D45]/10 via-white to-slate-50 bg-pattern relative overflow-hidden">
@@ -13,15 +13,14 @@
             <!-- Header -->
             <div class="max-w-3xl mb-14">
                 <p class="text-sm font-semibold text-[#D6B467] mb-4 uppercase tracking-wide">
-                    Hubungi Kami
+                    {{ __('pages.contact.subtitle') }}
                 </p>
                 <h1 class="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-tight relative pb-4 inline-block">
-                    Kami sedia membantu anda
+                    {{ __('pages.contact.main_title') }}
                     <span class="absolute bottom-0 left-0 w-20 h-1 bg-[#D6B467] rounded-full"></span>
                 </h1>
                 <p class="text-slate-600 text-base lg:text-lg leading-relaxed">
-                    Ada soalan tentang produk kami? Ingin mengetahui lebih lanjut? Atau ingin menjadi sebahagian 
-                    daripada rangkaian kami? Hubungi kami dan pasukan kami akan membantu anda.
+                    {{ __('pages.contact.main_description') }}
                 </p>
             </div>
 
@@ -30,7 +29,7 @@
                 <!-- Contact Information -->
                 <div>
                     <h2 class="text-2xl font-bold text-slate-900 mb-6 relative pb-3 inline-block">
-                        Maklumat Perhubungan
+                        {{ __('pages.contact.contact_info_title') }}
                         <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-[#D6B467] rounded-full"></span>
                     </h2>
                     <div class="space-y-6 mb-8">
@@ -42,7 +41,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-slate-900 mb-2">E-mel</h3>
+                                <h3 class="font-bold text-lg text-slate-900 mb-2">{{ __('pages.contact.email_label') }}</h3>
                                 <a href="mailto:diccigroup@gmail.com" class="text-slate-600 hover:text-[#D6B467] transition-colors text-base">
                                     diccigroup@gmail.com
                                 </a>
@@ -57,7 +56,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-slate-900 mb-2">Telefon</h3>
+                                <h3 class="font-bold text-lg text-slate-900 mb-2">{{ __('pages.contact.phone_label') }}</h3>
                                 <a href="tel:+60123456789" class="text-slate-600 hover:text-[#D6B467] transition-colors text-base">
                                     +60 12-345 6789
                                 </a>
@@ -74,11 +73,9 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-bold text-lg text-slate-900 mb-2">Lokasi</h3>
+                                <h3 class="font-bold text-lg text-slate-900 mb-2">{{ __('pages.contact.location_label') }}</h3>
                                 <p class="text-slate-600 text-base leading-relaxed">
-                                    No.15, Tingkat Atas, Jalan Keladan Indah 1/2,<br>
-                                    Taman Keladan Indah<br>
-                                    28000 Temerloh, Malaysia
+                                    {!! __('pages.contact.location_address') !!}
                                 </p>
                             </div>
                         </div>
@@ -88,7 +85,7 @@
                 <!-- Contact Form -->
                 <div class="bg-gradient-to-br from-slate-50 to-white border border-slate-200 rounded-2xl p-8 lg:p-10 shadow-lg animate-on-scroll scale-in">
                     <h2 class="text-2xl font-bold text-slate-900 mb-6 relative pb-3 inline-block">
-                        Hantar Mesej
+                        {{ __('pages.contact.form_title') }}
                         <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-[#D6B467] rounded-full"></span>
                     </h2>
                     @if (session('status'))
@@ -100,7 +97,7 @@
                         @csrf
                         <div>
                             <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">
-                                Nama
+                                {{ __('pages.contact.name_label') }}
                             </label>
                             <input type="text" id="name" name="name" required
                                    value="{{ old('name') }}"
@@ -111,7 +108,7 @@
                         </div>
                         <div>
                             <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
-                                E-mel
+                                {{ __('pages.contact.email_label_form') }}
                             </label>
                             <input type="email" id="email" name="email" required
                                    value="{{ old('email') }}"
@@ -122,7 +119,7 @@
                         </div>
                         <div>
                             <label for="subject" class="block text-sm font-semibold text-slate-700 mb-2">
-                                Subjek
+                                {{ __('pages.contact.subject_label') }}
                             </label>
                             <input type="text" id="subject" name="subject" required
                                    value="{{ old('subject') }}"
@@ -133,7 +130,7 @@
                         </div>
                         <div>
                             <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">
-                                Mesej
+                                {{ __('pages.contact.message_label') }}
                             </label>
                             <textarea id="message" name="message" rows="5" required
                                       class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-[#D6B467] focus:ring-2 focus:ring-[#D6B467]/20 outline-none transition-all duration-300 resize-none @error('message') border-red-400 focus:border-red-500 focus:ring-red-200 @enderror">{{ old('message') }}</textarea>
@@ -143,14 +140,14 @@
                         </div>
                         <div>
                             <label for="attachment" class="block text-sm font-semibold text-slate-700 mb-2">
-                                Lampiran (Pilihan)
-                                <span class="text-xs font-normal text-slate-500 ml-1">(Gambar atau PDF - Resume, dokumen sokongan, dll)</span>
+                                {{ __('pages.contact.attachment_label') }}
+                                <span class="text-xs font-normal text-slate-500 ml-1">{{ __('pages.contact.attachment_info') }}</span>
                             </label>
                             <input type="file" id="attachment" name="attachment" 
                                    accept="image/*,.pdf"
                                    class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-[#D6B467] focus:ring-2 focus:ring-[#D6B467]/20 outline-none transition-all duration-300 @error('attachment') border-red-400 focus:border-red-500 focus:ring-red-200 @enderror">
                             <p class="mt-1 text-xs text-slate-500">
-                                Format yang disokong: JPG, PNG, GIF, PDF. Saiz maksimum: 5MB
+                                {{ __('pages.contact.attachment_formats') }}
                             </p>
                             @error('attachment')
                                 <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
@@ -163,13 +160,13 @@
                                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                                 @enderror
                                 <p class="mt-2 text-xs text-slate-500">
-                                    Sila lengkapkan verifikasi "I'm not a robot" untuk menghantar mesej.
+                                    {{ __('pages.contact.recaptcha_message') }}
                                 </p>
                             </div>
                         @endif
                         <button type="submit"
                                 class="w-full px-8 py-4 rounded-xl bg-[#0A3D45] text-white font-bold shadow-lg hover:bg-[#072a30] hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                            Hantar Mesej
+                            {{ __('pages.contact.send_message_button') }}
                         </button>
                     </form>
                 </div>
@@ -178,7 +175,7 @@
             <!-- Google Maps -->
             <div class="mb-16">
                 <h2 class="text-2xl font-bold text-slate-900 mb-6 relative pb-3 inline-block">
-                    Lokasi Kami
+                    {{ __('pages.contact.our_location_title') }}
                     <span class="absolute bottom-0 left-0 w-12 h-0.5 bg-[#D6B467] rounded-full"></span>
                 </h2>
                 <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200">

@@ -29,67 +29,200 @@ class ProductResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Section::make('Maklumat Utama')
-                    ->schema([
-                        Forms\Components\TextInput::make('name')
-                            ->label('Nama Produk')
-                            ->required()
-                            ->maxLength(255)
-                            ->live(onBlur: true)
-                            ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('slug', \Illuminate\Support\Str::slug($state))),
-                        Forms\Components\TextInput::make('slug')
-                            ->label('Slug')
-                            ->required()
-                            ->maxLength(255)
-                            ->unique(ignoreRecord: true),
-                        Forms\Components\Textarea::make('description')
-                            ->label('Penerangan')
-                            ->required()
-                            ->rows(3)
-                            ->columnSpanFull(),
-                        Forms\Components\Textarea::make('intro')
-                            ->label('Pengenalan Ringkas')
-                            ->rows(2)
-                            ->columnSpanFull(),
-                    ])
-                    ->columns(2),
-                Forms\Components\Section::make('Ciri-ciri Produk')
-                    ->schema([
-                        Forms\Components\Repeater::make('features')
-                            ->label('Senarai Ciri-ciri')
+                Forms\Components\Tabs::make('ProductTabs')
+                    ->tabs([
+                        Forms\Components\Tabs\Tab::make('Maklumat Utama')
                             ->schema([
-                                Forms\Components\TextInput::make('feature')
-                                    ->label('Ciri-ciri')
-                                    ->required()
-                                    ->maxLength(255),
-                            ])
-                            ->defaultItems(1)
-                            ->columnSpanFull(),
-                    ]),
-                Forms\Components\Section::make('Paparan & Tetapan')
-                    ->schema([
-                        Forms\Components\FileUpload::make('image')
-                            ->label('Gambar Produk')
-                            ->image()
-                            ->directory('produk_img')
-                            ->visibility('public')
-                            ->columnSpanFull(),
-                        Forms\Components\TextInput::make('route_name')
-                            ->label('Nama Route')
-                            ->helperText('Contoh: products.jus-arabic-gold')
-                            ->maxLength(255),
-                        Forms\Components\TextInput::make('order')
-                            ->label('Susunan')
-                            ->required()
-                            ->numeric()
-                            ->default(0)
-                            ->helperText('Nombor lebih kecil akan dipaparkan dahulu'),
-                        Forms\Components\Toggle::make('is_active')
-                            ->label('Aktif')
-                            ->default(true)
-                            ->required(),
+                                Forms\Components\Section::make('Maklumat Produk')
+                                    ->schema([
+                                        Forms\Components\Tabs::make('LanguageTabs')
+                                            ->tabs([
+                                                Forms\Components\Tabs\Tab::make('Bahasa Malaysia')
+                                                    ->schema([
+                                                        Forms\Components\TextInput::make('name')
+                                                            ->label('Nama Produk')
+                                                            ->required()
+                                                            ->maxLength(255)
+                                                            ->live(onBlur: true)
+                                                            ->afterStateUpdated(function ($state, Forms\Set $set, $get) {
+                                                                if (!$get('slug')) {
+                                                                    $set('slug', \Illuminate\Support\Str::slug($state));
+                                                                }
+                                                            }),
+                                                        Forms\Components\Textarea::make('description')
+                                                            ->label('Penerangan')
+                                                            ->required()
+                                                            ->rows(3),
+                                                        Forms\Components\Textarea::make('intro')
+                                                            ->label('Pengenalan Ringkas')
+                                                            ->rows(2),
+                                                        Forms\Components\Repeater::make('features')
+                                                            ->label('Senarai Ciri-ciri')
+                                                            ->schema([
+                                                                Forms\Components\TextInput::make('feature')
+                                                                    ->label('Ciri-ciri')
+                                                                    ->required()
+                                                                    ->maxLength(255),
+                                                            ])
+                                                            ->defaultItems(1),
+                                                    ]),
+                                                Forms\Components\Tabs\Tab::make('English')
+                                                    ->schema([
+                                                        Forms\Components\TextInput::make('name_en')
+                                                            ->label('Product Name (English)')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Textarea::make('description_en')
+                                                            ->label('Description (English)')
+                                                            ->rows(3),
+                                                        Forms\Components\Textarea::make('intro_en')
+                                                            ->label('Introduction (English)')
+                                                            ->rows(2),
+                                                        Forms\Components\Repeater::make('features_en')
+                                                            ->label('Features List (English)')
+                                                            ->schema([
+                                                                Forms\Components\TextInput::make('feature')
+                                                                    ->label('Feature')
+                                                                    ->required()
+                                                                    ->maxLength(255),
+                                                            ])
+                                                            ->defaultItems(1),
+                                                    ]),
+                                            ]),
+                                        Forms\Components\TextInput::make('slug')
+                                            ->label('Slug')
+                                            ->required()
+                                            ->maxLength(255)
+                                            ->unique(ignoreRecord: true),
+                                    ])
+                                    ->columns(1),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('Sales Page')
+                            ->schema([
+                                Forms\Components\Section::make('Kandungan Sales Page')
+                                    ->schema([
+                                        Forms\Components\Tabs::make('SalesLanguageTabs')
+                                            ->tabs([
+                                                Forms\Components\Tabs\Tab::make('Bahasa Malaysia')
+                                                    ->schema([
+                                                        Forms\Components\TextInput::make('hero_title')
+                                                            ->label('Hero Title')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Textarea::make('hero_description')
+                                                            ->label('Hero Description')
+                                                            ->rows(3),
+                                                        Forms\Components\Repeater::make('benefits')
+                                                            ->label('Kelebihan Utama')
+                                                            ->schema([
+                                                                Forms\Components\TextInput::make('benefit')
+                                                                    ->label('Kelebihan')
+                                                                    ->required()
+                                                                    ->maxLength(255),
+                                                            ])
+                                                            ->defaultItems(1),
+                                                        Forms\Components\TextInput::make('usage_title')
+                                                            ->label('Tajuk Cara Penggunaan')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Repeater::make('usage_instructions')
+                                                            ->label('Arahan Penggunaan')
+                                                            ->schema([
+                                                                Forms\Components\TextInput::make('instruction')
+                                                                    ->label('Arahan')
+                                                                    ->required()
+                                                                    ->maxLength(255),
+                                                            ])
+                                                            ->defaultItems(1),
+                                                        Forms\Components\TextInput::make('purchase_title')
+                                                            ->label('Tajuk Pilihan Pembelian')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Textarea::make('purchase_description')
+                                                            ->label('Penerangan Pilihan Pembelian')
+                                                            ->rows(2),
+                                                    ]),
+                                                Forms\Components\Tabs\Tab::make('English')
+                                                    ->schema([
+                                                        Forms\Components\TextInput::make('hero_title_en')
+                                                            ->label('Hero Title (English)')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Textarea::make('hero_description_en')
+                                                            ->label('Hero Description (English)')
+                                                            ->rows(3),
+                                                        Forms\Components\Repeater::make('benefits_en')
+                                                            ->label('Key Benefits (English)')
+                                                            ->schema([
+                                                                Forms\Components\TextInput::make('benefit')
+                                                                    ->label('Benefit')
+                                                                    ->required()
+                                                                    ->maxLength(255),
+                                                            ])
+                                                            ->defaultItems(1),
+                                                        Forms\Components\TextInput::make('usage_title_en')
+                                                            ->label('Usage Title (English)')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Repeater::make('usage_instructions_en')
+                                                            ->label('Usage Instructions (English)')
+                                                            ->schema([
+                                                                Forms\Components\TextInput::make('instruction')
+                                                                    ->label('Instruction')
+                                                                    ->required()
+                                                                    ->maxLength(255),
+                                                            ])
+                                                            ->defaultItems(1),
+                                                        Forms\Components\TextInput::make('purchase_title_en')
+                                                            ->label('Purchase Title (English)')
+                                                            ->maxLength(255),
+                                                        Forms\Components\Textarea::make('purchase_description_en')
+                                                            ->label('Purchase Description (English)')
+                                                            ->rows(2),
+                                                    ]),
+                                            ]),
+                                        Forms\Components\Section::make('Purchase Links')
+                                            ->schema([
+                                                Forms\Components\TextInput::make('website_url')
+                                                    ->label('Website URL')
+                                                    ->url()
+                                                    ->maxLength(255),
+                                                Forms\Components\TextInput::make('tiktok_url')
+                                                    ->label('TikTok Shop URL')
+                                                    ->url()
+                                                    ->maxLength(255),
+                                                Forms\Components\TextInput::make('shopee_url')
+                                                    ->label('Shopee URL')
+                                                    ->url()
+                                                    ->maxLength(255),
+                                            ])
+                                            ->columns(3),
+                                    ])
+                                    ->columns(1),
+                            ]),
+                        Forms\Components\Tabs\Tab::make('Paparan & Tetapan')
+                            ->schema([
+                                Forms\Components\Section::make('Tetapan')
+                                    ->schema([
+                                        Forms\Components\FileUpload::make('image')
+                                            ->label('Gambar Produk')
+                                            ->image()
+                                            ->directory('produk_img')
+                                            ->visibility('public')
+                                            ->columnSpanFull(),
+                                        Forms\Components\TextInput::make('route_name')
+                                            ->label('Nama Route')
+                                            ->helperText('Contoh: products.jus-arabic-gold')
+                                            ->maxLength(255),
+                                        Forms\Components\TextInput::make('order')
+                                            ->label('Susunan')
+                                            ->required()
+                                            ->numeric()
+                                            ->default(0)
+                                            ->helperText('Nombor lebih kecil akan dipaparkan dahulu'),
+                                        Forms\Components\Toggle::make('is_active')
+                                            ->label('Aktif')
+                                            ->default(true)
+                                            ->required(),
+                                    ])
+                                    ->columns(2),
+                            ]),
                     ])
-                    ->columns(2),
+                    ->columnSpanFull(),
             ]);
     }
 

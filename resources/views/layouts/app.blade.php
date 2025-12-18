@@ -54,6 +54,7 @@
 </head>
 <body class="antialiased">
     @include('components.loading-screen')
+    @include('components.pop-out')
     @include('components.header')
 
     <main>

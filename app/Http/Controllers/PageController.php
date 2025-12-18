@@ -40,43 +40,54 @@ class PageController extends Controller
 
     public function career()
     {
-        return view('career');
+        $positions = \App\Models\CareerPosition::where('is_active', true)
+            ->orderBy('order')
+            ->get();
+
+        return view('career', compact('positions'));
     }
 
     public function dicciFlux()
     {
-        return view('subsidiaries.dicci-flux');
+        $subsidiary = \App\Models\SubsidiaryService::where('route_name', 'subsidiaries.flux')->firstOrFail();
+        return view('subsidiaries.dicci-flux', compact('subsidiary'));
     }
 
     public function dicciImpact()
     {
-        return view('subsidiaries.dicci-impact');
+        $subsidiary = \App\Models\SubsidiaryService::where('route_name', 'subsidiaries.impact')->firstOrFail();
+        return view('subsidiaries.dicci-impact', compact('subsidiary'));
     }
 
     public function dicciHub()
     {
-        return view('subsidiaries.dicci-hub');
+        $subsidiary = \App\Models\SubsidiaryService::where('route_name', 'subsidiaries.hub')->firstOrFail();
+        return view('subsidiaries.dicci-hub', compact('subsidiary'));
     }
 
     public function dicciEmpyre()
     {
-        return view('subsidiaries.dicci-empyre');
+        $subsidiary = \App\Models\SubsidiaryService::where('route_name', 'subsidiaries.empyre')->firstOrFail();
+        return view('subsidiaries.dicci-empyre', compact('subsidiary'));
     }
 
 
     public function productJusArabicGold()
     {
-        return view('products.jus-arabic-gold');
+        $product = \App\Models\Product::where('route_name', 'products.jus-arabic-gold')->firstOrFail();
+        return view('products.product-sales', compact('product'));
     }
 
     public function productArabicGoldMassage()
     {
-        return view('products.arabic-gold-massage');
+        $product = \App\Models\Product::where('route_name', 'products.arabic-gold-massage')->firstOrFail();
+        return view('products.product-sales', compact('product'));
     }
 
     public function productKurmaMariami()
     {
-        return view('products.kurma-mariami');
+        $product = \App\Models\Product::where('route_name', 'products.kurma-mariami')->firstOrFail();
+        return view('products.product-sales', compact('product'));
     }
 
 

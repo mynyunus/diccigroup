@@ -11,40 +11,44 @@
             </div>
 
             <!-- Desktop Navigation -->
-            <div class="hidden lg:flex items-center space-x-1 nav-items header-nav-content header-nav-wrapper">
+            <div class="hidden lg:flex items-center space-x-1 nav-items header-nav-content header-nav-wrapper" style="align-items: center;">
                 <a href="{{ route('home') }}" 
                    class="nav-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 relative {{ request()->routeIs('home') ? 'text-[#D6B467] bg-[#0A3D45]/10 active-nav' : '' }}">
-                    <span class="relative z-10">Laman Utama</span>
+                    <span class="relative z-10">{{ __('common.nav.home') }}</span>
                     <span class="nav-underline"></span>
                 </a>
                 <a href="{{ route('about') }}" 
                    class="nav-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 relative {{ request()->routeIs('about') ? 'text-[#D6B467] bg-[#0A3D45]/10 active-nav' : '' }}">
-                    <span class="relative z-10">Tentang Kami</span>
+                    <span class="relative z-10">{{ __('common.nav.about') }}</span>
                     <span class="nav-underline"></span>
                 </a>
                 <a href="{{ route('services') }}" 
                    class="nav-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 relative {{ request()->routeIs('services') ? 'text-[#D6B467] bg-[#0A3D45]/10 active-nav' : '' }}">
-                    <span class="relative z-10">Produk & Perkhidmatan</span>
+                    <span class="relative z-10">{{ __('common.nav.services') }}</span>
                     <span class="nav-underline"></span>
                 </a>
                 <a href="{{ route('team') }}" 
                    class="nav-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 relative {{ request()->routeIs('team') ? 'text-[#D6B467] bg-[#0A3D45]/10 active-nav' : '' }}">
-                    <span class="relative z-10">Pasukan Kami</span>
+                    <span class="relative z-10">{{ __('common.nav.team') }}</span>
                     <span class="nav-underline"></span>
                 </a>
                 <a href="{{ route('career') }}" 
                    class="nav-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 relative {{ request()->routeIs('career') ? 'text-[#D6B467] bg-[#0A3D45]/10 active-nav' : '' }}">
-                    <span class="relative z-10">Kerjaya</span>
+                    <span class="relative z-10">{{ __('common.nav.career') }}</span>
                     <span class="nav-underline"></span>
                 </a>
                 <a href="{{ route('news.index') }}" 
                    class="nav-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 relative {{ request()->routeIs('news.*') ? 'text-[#D6B467] bg-[#0A3D45]/10 active-nav' : '' }}">
-                    <span class="relative z-10">Berita</span>
+                    <span class="relative z-10">{{ __('common.nav.news') }}</span>
                     <span class="nav-underline"></span>
                 </a>
+                <div class="ml-3 flex items-center" style="align-items: center; height: 2.5rem;">
+                    <div class="h-6 w-px bg-slate-300 mr-3" style="align-self: center;"></div>
+                    <x-language-switcher />
+                </div>
                 <a href="{{ route('contact') }}" 
-                   class="nav-item ml-2 px-6 py-2 rounded-lg bg-gradient-to-r from-[#0A3D45] to-[#0d4f5a] text-white font-medium hover:from-[#072a30] hover:to-[#0A3D45] shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 header-cta">
-                    Hubungi Kami
+                   class="nav-item ml-3 px-6 py-2 rounded-lg bg-gradient-to-r from-[#0A3D45] to-[#0d4f5a] text-white font-medium hover:from-[#072a30] hover:to-[#0A3D45] shadow-sm hover:shadow-md hover:scale-105 transition-all duration-200 header-cta">
+                    {{ __('common.nav.contact') }}
                 </a>
             </div>
 
@@ -67,31 +71,34 @@
         <div class="flex flex-col space-y-1 pt-4 mobile-menu-items">
             <a href="{{ route('home') }}" 
                class="mobile-menu-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 {{ request()->routeIs('home') ? 'text-[#D6B467] bg-[#0A3D45]/10' : '' }}">
-                Laman Utama
+                {{ __('common.nav.home') }}
             </a>
             <a href="{{ route('about') }}" 
                class="mobile-menu-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 {{ request()->routeIs('about') ? 'text-[#D6B467] bg-[#0A3D45]/10' : '' }}">
-                Tentang Kami
+                {{ __('common.nav.about') }}
             </a>
             <a href="{{ route('services') }}" 
                class="mobile-menu-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 {{ request()->routeIs('services') ? 'text-[#D6B467] bg-[#0A3D45]/10' : '' }}">
-                Produk & Perkhidmatan
+                {{ __('common.nav.services') }}
             </a>
             <a href="{{ route('team') }}" 
                class="mobile-menu-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 {{ request()->routeIs('team') ? 'text-[#D6B467] bg-[#0A3D45]/10' : '' }}">
-                Pasukan Kami
+                {{ __('common.nav.team') }}
             </a>
             <a href="{{ route('career') }}" 
                class="mobile-menu-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 {{ request()->routeIs('career') ? 'text-[#D6B467] bg-[#0A3D45]/10' : '' }}">
-                Kerjaya
+                {{ __('common.nav.career') }}
             </a>
             <a href="{{ route('news.index') }}" 
                class="mobile-menu-item px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-[#D6B467] hover:bg-[#0A3D45]/10 transition-all duration-200 {{ request()->routeIs('news.*') ? 'text-[#D6B467] bg-[#0A3D45]/10' : '' }}">
-                Berita
+                {{ __('common.nav.news') }}
             </a>
+            <div class="px-4 py-2 border-t border-slate-200 mt-2">
+                <x-language-switcher />
+            </div>
             <a href="{{ route('contact') }}" 
                class="mobile-menu-item mx-4 mt-2 px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#0A3D45] to-[#0d4f5a] text-white text-sm font-medium hover:from-[#072a30] hover:to-[#0A3D45] hover:scale-105 transition-all duration-200 text-center">
-                Hubungi Kami
+                {{ __('common.nav.contact') }}
             </a>
         </div>
     </div>

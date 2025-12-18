@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Produk & Perkhidmatan')
-@section('description', 'Temui pelbagai produk kesihatan berkualiti tinggi yang ditawarkan oleh Dicci Group Sdn Bhd.')
+@section('title', __('pages.services.title'))
+@section('description', __('pages.services.description'))
 
 @section('content')
     <section class="bg-gradient-to-br from-[#0A3D45]/10 via-white to-slate-50 bg-pattern relative overflow-hidden">
@@ -12,16 +12,14 @@
         <div class="container mx-auto px-4 lg:px-6 py-20 relative z-10">
             <div class="max-w-3xl mb-14">
                 <p class="text-sm font-semibold text-[#D6B467] mb-4 uppercase tracking-wide">
-                    Produk & Perkhidmatan Kami
+                    {{ __('pages.services.subtitle') }}
                 </p>
                 <h1 class="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 leading-tight relative pb-4 inline-block">
-                    Produk Kesihatan Berasaskan Timur Tengah
+                    {{ __('pages.services.main_title') }}
                     <span class="absolute bottom-0 left-0 w-20 h-1 bg-[#D6B467] rounded-full"></span>
                 </h1>
                 <p class="text-slate-600 text-base lg:text-lg leading-relaxed">
-                    Dicci Group menawarkan pelbagai produk kesihatan berkualiti tinggi yang diperbuat daripada ramuan 
-                    tradisional Timur Tengah yang telah terbukti keberkesanannya. Setiap produk kami dipilih dengan 
-                    teliti untuk memastikan kualiti dan keaslian terbaik.
+                    {{ __('pages.services.main_description') }}
                 </p>
             </div>
 
@@ -35,13 +33,17 @@
                              class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-6 lg:p-7 bg-white">
-                        <h2 class="font-bold text-xl text-slate-900 mb-3 group-hover:text-[#0A3D45] transition-colors">{{ $product->name }}</h2>
+                        <h2 class="font-bold text-xl text-slate-900 mb-3 group-hover:text-[#0A3D45] transition-colors">{{ $product->getTranslated('name') }}</h2>
                         <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                            {{ $product->description }}
+                            {{ $product->getTranslated('description') }}
                         </p>
                         @if($product->features && count($product->features) > 0)
+                        @php
+                            $translatedFeatures = $product->getTranslated('features');
+                            $features = is_array($translatedFeatures) ? $translatedFeatures : $product->features;
+                        @endphp
                         <ul class="text-sm text-slate-600 space-y-2 mb-4">
-                            @foreach($product->features as $feature)
+                            @foreach($features as $feature)
                             <li class="flex items-start">
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-1.5 mr-2.5 flex-shrink-0"></span>
                                 <span>{{ $feature }}</span>
@@ -51,7 +53,7 @@
                         @endif
                         @if($product->route_name)
                         <a href="{{ route($product->route_name) }}" class="inline-flex items-center mt-1 text-sm font-semibold text-[#0A3D45] hover:text-[#D6B467] transition-colors group">
-                            Ketahui Lebih Lanjut
+                            {{ __('pages.services.read_more') }}
                             <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>
@@ -65,7 +67,7 @@
             <!-- Produk Coming Soon -->
             <div class="border-t border-slate-200 pt-14 mb-16">
                 <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-10 relative inline-block pb-3">
-                    Produk Akan Datang
+                    {{ __('pages.services.upcoming_products.title') }}
                     <span class="absolute bottom-0 left-0 w-16 h-1 bg-[#D6B467] rounded-full"></span>
                 </h2>
                 <div class="relative bg-gradient-to-br from-[#0A3D45]/10 via-[#D6B467]/5 to-white border-2 border-[#D6B467]/30 rounded-2xl p-8 lg:p-10 shadow-lg overflow-hidden group hover:shadow-xl transition-all duration-300">
@@ -96,17 +98,15 @@
                             <!-- Content -->
                             <div class="flex-1">
                                 <h3 class="font-bold text-xl lg:text-2xl text-slate-900 mb-3 group-hover:text-[#0A3D45] transition-colors">
-                                    Lebih Banyak Produk Akan Datang
+                                    {{ __('pages.services.upcoming_products.heading') }}
                                 </h3>
                                 <p class="text-slate-600 mb-4 text-base leading-relaxed">
-                                    Kami sentiasa berusaha untuk memperluaskan rangkaian produk kesihatan kami. 
-                                    Produk-produk baharu yang berkualiti tinggi sedang dalam pembangunan dan akan 
-                                    dilancarkan tidak lama lagi.
+                                    {{ __('pages.services.upcoming_products.description') }}
                                 </p>
                                 <div class="flex items-center gap-3 text-sm text-slate-500">
                                     <div class="flex items-center gap-2">
                                         <div class="w-2 h-2 rounded-full bg-[#D6B467] animate-pulse"></div>
-                                        <span class="font-medium">Ikuti kami untuk kemas kini terkini</span>
+                                        <span class="font-medium">{{ __('pages.services.upcoming_products.follow_us') }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -119,7 +119,7 @@
             <!-- Anak Syarikat -->
             <div class="border-t border-slate-200 pt-14">
                 <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-10 relative inline-block pb-3">
-                    Perkhidmatan Anak Syarikat
+                    {{ __('pages.services.subsidiary_services.title') }}
                     <span class="absolute bottom-0 left-0 w-16 h-1 bg-[#D6B467] rounded-full"></span>
                 </h2>
                 <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
@@ -147,14 +147,14 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $iconPath }}" />
                                 </svg>
                             </div>
-                            <h3 class="font-bold text-xl text-slate-900 group-hover:text-[#0A3D45] transition-colors">{{ $subsidiary->name }}</h3>
+                            <h3 class="font-bold text-xl text-slate-900 group-hover:text-[#0A3D45] transition-colors">{{ $subsidiary->getTranslated('name') }}</h3>
                         </div>
                         <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                            {{ $subsidiary->description }}
+                            {{ $subsidiary->getTranslated('description') }}
                         </p>
                         @if($subsidiary->route_name)
                         <a href="{{ route($subsidiary->route_name) }}" class="inline-flex items-center mt-1 text-sm font-semibold text-[#0A3D45] hover:text-[#D6B467] transition-colors group">
-                            Ketahui Lebih Lanjut
+                            {{ __('pages.services.read_more') }}
                             <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                             </svg>

@@ -11,12 +11,12 @@
             <div class="relative inline-block">
                 <!-- Base Greeting (Dark) -->
                 <p id="loading-greeting-base" class="loading-greeting text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-300 mb-2">
-                    Hi <span class="text-slate-300">Selamat Datang</span>
+                    <span class="text-slate-300">{{ __('common.loading.greeting') }}</span>
                 </p>
                 
                 <!-- Colored Greeting (Reveal Layer) -->
                 <p id="loading-greeting-colored" class="loading-greeting absolute top-0 left-0 text-2xl sm:text-3xl md:text-4xl font-semibold text-slate-800 mb-2" style="clip-path: inset(0 100% 0 0);">
-                    Hi <span class="text-[#0A3D45]">Selamat Datang</span>
+                    <span class="text-[#0A3D45]">{{ __('common.loading.greeting') }}</span>
                 </p>
             </div>
         </div>

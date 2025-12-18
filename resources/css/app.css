@@ -229,6 +229,92 @@ header.scrolled {
     overflow: hidden;
 }
 
+/* Desktop Navigation - Consistent Alignment */
+@media (min-width: 1024px) {
+    /* Ensure nav items have consistent alignment */
+    .header-nav-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    
+    .header-nav-content {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    
+    /* Nav items - consistent sizing and alignment */
+    .header-nav-wrapper .nav-item {
+        white-space: nowrap;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.5rem;
+        min-height: 2.5rem;
+        vertical-align: middle;
+        box-sizing: border-box;
+    }
+    
+    /* Language switcher container - consistent alignment */
+    .header-nav-wrapper > div:has(.language-switcher) {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        height: 2.5rem;
+    }
+    
+    /* Language switcher wrapper - ensure consistent height */
+    .header-nav-wrapper .language-switcher {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+    
+    /* Language switcher button - fixed width for consistency */
+    .header-nav-wrapper .language-switcher-btn {
+        min-width: 4.5rem;
+        width: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        height: 2.5rem;
+        box-sizing: border-box;
+    }
+    
+    /* Language switcher button text - ensure consistent width */
+    .header-nav-wrapper .language-switcher-btn span:not(.text-lg) {
+        min-width: 1.75rem;
+        text-align: center;
+        display: inline-block;
+    }
+    
+    /* Language switcher arrow - consistent positioning */
+    .header-nav-wrapper .language-switcher-arrow {
+        flex-shrink: 0;
+        margin-left: 0.25rem;
+    }
+    
+    /* Contact button - consistent alignment */
+    .header-cta {
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.5rem;
+        vertical-align: middle;
+    }
+    
+    /* Divider before language switcher - consistent alignment */
+    .header-nav-wrapper > div:has(.language-switcher) > div:first-child {
+        height: 1.5rem;
+        align-self: center;
+    }
+}
+
 .nav-underline {
     position: absolute;
     bottom: 0;
@@ -371,6 +457,16 @@ header {
     }
 
     header.header-compressed .header-cta {
+        opacity: 0;
+        transform: scale(0.8);
+        pointer-events: none;
+        width: 0;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    header.header-compressed .header-nav-wrapper > div:has(.language-switcher) {
         opacity: 0;
         transform: scale(0.8);
         pointer-events: none;
@@ -950,3 +1046,4 @@ body:not(:has(#loading-screen[style*="display: flex"])) footer {
 #loading-percentage {
     transition: opacity 0.3s ease;
 }
+

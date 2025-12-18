@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Arabic Gold Massage - Produk Kesihatan Dicci Group')
-@section('description', 'Arabic Gold Massage ialah minyak urut premium berasaskan ramuan Timur Tengah untuk kelegaan otot dan relaksasi.')
+@section('title', $product ? $product->getTranslated('name') . ' - ' . __('pages.services.title') : 'Product')
+@section('description', $product ? $product->getTranslated('description') : 'Product')
 
 @section('content')
     <section class="bg-gradient-to-br from-[#0A3D45]/10 via-white to-slate-50 bg-pattern relative overflow-hidden">
@@ -13,106 +13,131 @@
             <div class="max-w-6xl mx-auto">
                 <nav class="mb-6 text-xs sm:text-sm animate-on-scroll fade-in">
                     <ol class="flex flex-wrap items-center gap-x-1 gap-y-1 text-slate-500">
-                        <li><a href="{{ route('home') }}" class="hover:text-[#D6B467] transition-colors">Laman Utama</a></li>
+                        <li><a href="{{ route('home') }}" class="hover:text-[#D6B467] transition-colors">{{ __('common.nav.home') }}</a></li>
                         <li class="text-slate-400">/</li>
-                        <li><a href="{{ route('services') }}" class="hover:text-[#D6B467] transition-colors">Produk & Perkhidmatan</a></li>
+                        <li><a href="{{ route('services') }}" class="hover:text-[#D6B467] transition-colors">{{ __('pages.services.title') }}</a></li>
                         <li class="text-slate-400">/</li>
-                        <li class="text-slate-700 font-medium">Arabic Gold Massage</li>
+                        <li class="text-slate-700 font-medium">{{ $product ? $product->getTranslated('name') : 'Product' }}</li>
                     </ol>
                 </nav>
 
                 <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mb-12 animate-on-scroll fade-in">
                     <div class="bg-white/80 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm flex flex-col items-center justify-center">
                         <div class="relative w-full max-w-sm aspect-[4/5] flex items-center justify-center">
-                            <img src="{{ asset('img/produk_img/AGM.jpg') }}" alt="Arabic Gold Massage" class="w-full h-full object-contain drop-shadow-xl">
+                            <img src="{{ $product && $product->image ? asset($product->image) : asset('img/produk_img/AGM.jpg') }}" 
+                                 alt="{{ $product ? $product->getTranslated('name') : 'Product' }}" 
+                                 class="w-full h-full object-contain drop-shadow-xl">
                         </div>
                     </div>
 
                     <div>
                         <p class="text-sm font-semibold text-[#D6B467] mb-3 uppercase tracking-wide">
-                            Produk Kesihatan Dicci Group
+                            {{ __('pages.services.subtitle') }}
                         </p>
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4 leading-tight relative pb-3 inline-block">
-                            Arabic Gold Massage
+                            {{ $product ? ($product->getTranslated('hero_title') ?: $product->getTranslated('name')) : 'Product' }}
                             <span class="absolute bottom-0 left-0 w-20 h-1 bg-[#D6B467] rounded-full"></span>
                         </h1>
                         <p class="text-slate-600 text-base lg:text-lg mb-5 leading-relaxed">
-                            Arabic Gold Massage ialah minyak urut yang dirumus khas berasaskan inspirasi ramuan
-                            tradisional Timur Tengah untuk kelegaan otot, peredaran darah yang lebih baik dan
-                            rasa relaks selepas seharian bekerja.
+                            {{ $product ? ($product->getTranslated('hero_description') ?: $product->getTranslated('description')) : '' }}
                         </p>
+                        @if($product && $product->features)
+                        @php
+                            $translatedFeatures = $product->getTranslated('features');
+                            $features = is_array($translatedFeatures) ? $translatedFeatures : $product->features;
+                        @endphp
                         <ul class="space-y-2 text-sm lg:text-base text-slate-700 mb-6">
+                            @foreach($features as $feature)
                             <li class="flex items-start">
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Membantu melegakan otot yang lenguh dan letih.</span>
+                                <span>{{ $feature }}</span>
                             </li>
-                            <li class="flex items-start">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Meningkatkan peredaran darah pada kawasan yang diurut.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Memberikan rasa hangat dan selesa semasa urutan.</span>
-                            </li>
+                            @endforeach
                         </ul>
+                        @endif
                     </div>
                 </div>
 
                 <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 mb-14 animate-on-scroll fade-in">
+                    @if($product && $product->benefits)
                     <div class="bg-white/80 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm">
-                        <h2 class="text-xl lg:text-2xl font-bold text-slate-900 mb-4">Kelebihan Utama</h2>
+                        <h2 class="text-xl lg:text-2xl font-bold text-slate-900 mb-4">
+                            {{ $product->getTranslated('benefits_title') ?: __('pages.products.common.benefits_title') }}
+                        </h2>
+                        @php
+                            $translatedBenefits = $product->getTranslated('benefits');
+                            $benefits = is_array($translatedBenefits) ? $translatedBenefits : ($product->benefits ?? []);
+                        @endphp
                         <ul class="space-y-2 text-sm lg:text-base text-slate-700">
+                            @foreach($benefits as $benefit)
                             <li class="flex items-start">
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Sesuai digunakan untuk urutan di rumah atau oleh terapis profesional.</span>
+                                <span>{{ $benefit }}</span>
                             </li>
-                            <li class="flex items-start">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Membantu badan rasa lebih ringan dan relaks selepas penggunaan.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Dirumus dengan standard kualiti Dicci Group untuk kegunaan harian.</span>
-                            </li>
+                            @endforeach
                         </ul>
                     </div>
+                    @endif
 
+                    @if($product && $product->usage_instructions)
                     <div class="bg-white/80 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm">
-                        <h2 class="text-xl lg:text-2xl font-bold text-slate-900 mb-4">Cara Penggunaan (Cadangan)</h2>
+                        <h2 class="text-xl lg:text-2xl font-bold text-slate-900 mb-4">
+                            {{ $product->getTranslated('usage_title') ?: __('pages.products.common.how_to_use_title') }}
+                        </h2>
+                        @php
+                            $translatedUsage = $product->getTranslated('usage_instructions');
+                            $usage = is_array($translatedUsage) ? $translatedUsage : ($product->usage_instructions ?? []);
+                        @endphp
                         <ul class="space-y-2 text-sm lg:text-base text-slate-700 mb-4">
+                            @foreach($usage as $instruction)
                             <li class="flex items-start">
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Picit sedikit minyak ke tapak tangan dan gosok sehingga rasa hangat.</span>
+                                <span>{{ $instruction }}</span>
                             </li>
-                            <li class="flex items-start">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Urut perlahan pada kawasan yang lenguh atau sakit mengikut keselesaan.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#D6B467] mt-2 mr-2.5 flex-shrink-0"></span>
-                                <span>Elakkan terkena mata dan kawasan kulit sensitif.</span>
-                            </li>
+                            @endforeach
                         </ul>
-                        <p class="text-xs text-slate-500">*Sila hentikan penggunaan jika berlaku iritasi pada kulit.</p>
+                        <p class="text-xs text-slate-500">*{{ $product->getTranslated('usage_note') ?: __('pages.products.common.how_to_use_note') }}</p>
                     </div>
+                    @endif
                 </div>
 
                 <div class="animate-on-scroll fade-in">
-                    <h2 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-4 text-center">Pilihan Pembelian</h2>
+                    <h2 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-4 text-center">
+                        {{ $product ? ($product->getTranslated('purchase_title') ?: __('pages.products.common.purchase_options_title')) : __('pages.products.common.purchase_options_title') }}
+                    </h2>
+                    @if($product && $product->purchase_description)
                     <p class="text-slate-600 text-sm lg:text-base mb-6 text-center max-w-2xl mx-auto">
-                        Pilih platform pembelian yang sesuai dengan anda. Integrasi pembelian di website rasmi
-                        Dicci Group sedang dibangunkan.
+                        {{ $product->getTranslated('purchase_description') }}
                     </p>
+                    @endif
                     <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
-                        <button class="px-6 py-2.5 rounded-xl bg-[#0A3D45] text-white text-sm font-semibold hover:bg-[#072a30] transition-colors shadow-md">
-                            Beli di Website (Coming Soon)
+                        @if($product && $product->website_url)
+                        <a href="{{ $product->website_url }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-[#0A3D45] text-white text-sm font-semibold hover:bg-[#072a30] transition-colors shadow-md">
+                            {{ __('pages.products.common.website_purchase') }}
+                        </a>
+                        @else
+                        <button class="px-6 py-2.5 rounded-xl bg-[#0A3D45] text-white text-sm font-semibold hover:bg-[#072a30] transition-colors shadow-md" disabled>
+                            {{ __('pages.products.common.website_purchase') }} ({{ __('common.coming_soon') }})
                         </button>
-                        <button class="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-slate-900 transition-colors shadow-md">
-                            Beli di TikTok Shop
+                        @endif
+                        @if($product && $product->tiktok_url)
+                        <a href="{{ $product->tiktok_url }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-slate-900 transition-colors shadow-md">
+                            {{ __('pages.products.common.tiktok_shop') }}
+                        </a>
+                        @else
+                        <button class="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-slate-900 transition-colors shadow-md" disabled>
+                            {{ __('pages.products.common.tiktok_shop') }}
                         </button>
-                        <button class="px-6 py-2.5 rounded-xl bg-[#f97316] text-white text-sm font-semibold hover:bg-[#ea580c] transition-colors shadow-md">
-                            Beli di Shopee
+                        @endif
+                        @if($product && $product->shopee_url)
+                        <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-[#f97316] text-white text-sm font-semibold hover:bg-[#ea580c] transition-colors shadow-md">
+                            {{ __('pages.products.common.shopee') }}
+                        </a>
+                        @else
+                        <button class="px-6 py-2.5 rounded-xl bg-[#f97316] text-white text-sm font-semibold hover:bg-[#ea580c] transition-colors shadow-md" disabled>
+                            {{ __('pages.products.common.shopee') }}
                         </button>
+                        @endif
                     </div>
                 </div>
             </div>
