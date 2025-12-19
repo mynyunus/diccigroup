@@ -21,6 +21,8 @@ class TeamMemberResource extends Resource
     
     protected static ?string $navigationLabel = 'Pasukan';
     
+    protected static ?int $navigationSort = 5;
+    
     protected static ?string $modelLabel = 'Ahli Pasukan';
     
     protected static ?string $pluralModelLabel = 'Ahli Pasukan';

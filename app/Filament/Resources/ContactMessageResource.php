@@ -21,6 +21,8 @@ class ContactMessageResource extends Resource
     
     protected static ?string $navigationLabel = 'Mesej Pelanggan';
     
+    protected static ?int $navigationSort = 8;
+    
     protected static ?string $modelLabel = 'Mesej';
     
     protected static ?string $pluralModelLabel = 'Mesej Pelanggan';

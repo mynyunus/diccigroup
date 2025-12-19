@@ -16,11 +16,13 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = $request->cookie('locale');
+        // Check session first, then default to Bahasa Malaysia
+        $locale = session('locale');
         
         if ($locale && in_array($locale, config('app.locales', ['ms', 'en']))) {
             App::setLocale($locale);
         } else {
+            // Default to Bahasa Malaysia
             App::setLocale(config('app.locale', 'ms'));
         }
 

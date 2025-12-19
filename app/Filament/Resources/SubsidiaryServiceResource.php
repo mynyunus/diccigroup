@@ -21,6 +21,8 @@ class SubsidiaryServiceResource extends Resource
     
     protected static ?string $navigationLabel = 'Anak Syarikat';
     
+    protected static ?int $navigationSort = 6;
+    
     protected static ?string $modelLabel = 'Anak Syarikat';
     
     protected static ?string $pluralModelLabel = 'Anak Syarikat';

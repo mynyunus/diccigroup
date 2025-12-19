@@ -21,6 +21,8 @@ class PopOutResource extends Resource
     
     protected static ?string $navigationLabel = 'Pop Out';
     
+    protected static ?int $navigationSort = 7;
+    
     protected static ?string $modelLabel = 'Pop Out';
     
     protected static ?string $pluralModelLabel = 'Pop Out';

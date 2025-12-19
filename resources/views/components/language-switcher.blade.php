@@ -196,19 +196,6 @@ function switchLanguage(locale) {
         }
     });
 
-    // Set cookie immediately for instant feedback
-    // Note: Server response will set cookie properly with correct domain/secure settings
-    // This is just for instant feedback - server cookie will override if different
-    const maxAge = 365 * 24 * 60 * 60; // 1 year in seconds
-    const isSecure = window.location.protocol === 'https:';
-    
-    let cookieString = `locale=${locale}; path=/; max-age=${maxAge}; SameSite=Lax`;
-    if (isSecure) {
-        cookieString += '; Secure';
-    }
-    // Don't set domain in JavaScript - let server handle it based on SESSION_DOMAIN config
-    document.cookie = cookieString;
-
     // Get route URL
     const routeUrl = '{{ route("language.switch") }}';
     if (!routeUrl || routeUrl.trim() === '' || routeUrl.includes('language.switch')) {

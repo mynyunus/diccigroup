@@ -112,29 +112,29 @@
                     @endif
                     <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
                         @if($product && $product->website_url)
-                        <a href="{{ $product->website_url }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-[#0A3D45] text-white text-sm font-semibold hover:bg-[#072a30] transition-colors shadow-md">
+                        <a href="{{ $product->website_url }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-w-[160px] px-6 py-3 rounded-xl bg-[#0A3D45] text-white text-sm font-semibold hover:bg-[#072a30] transition-all duration-300 shadow-md hover:shadow-xl text-center">
                             {{ __('pages.products.jus_arabic_gold.website_purchase') }}
                         </a>
                         @else
-                        <button class="px-6 py-2.5 rounded-xl bg-[#0A3D45] text-white text-sm font-semibold hover:bg-[#072a30] transition-colors shadow-md" disabled>
+                        <button class="flex items-center justify-center min-w-[160px] px-6 py-3 rounded-xl bg-[#0A3D45]/50 text-white/50 cursor-not-allowed text-sm font-semibold text-center" disabled>
                             {{ __('pages.products.jus_arabic_gold.website_purchase') }} ({{ __('common.coming_soon') }})
                         </button>
                         @endif
                         @if($product && $product->tiktok_url)
-                        <a href="{{ $product->tiktok_url }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-slate-900 transition-colors shadow-md">
+                        <a href="{{ $product->tiktok_url }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-w-[160px] px-6 py-3 rounded-xl bg-black text-white text-sm font-semibold hover:bg-slate-900 transition-all duration-300 shadow-md hover:shadow-xl text-center">
                             {{ __('pages.products.jus_arabic_gold.tiktok_shop') }}
                         </a>
                         @else
-                        <button class="px-6 py-2.5 rounded-xl bg-black text-white text-sm font-semibold hover:bg-slate-900 transition-colors shadow-md" disabled>
+                        <button class="flex items-center justify-center min-w-[160px] px-6 py-3 rounded-xl bg-black/50 text-white/50 cursor-not-allowed text-sm font-semibold text-center" disabled>
                             {{ __('pages.products.jus_arabic_gold.tiktok_shop') }}
                         </button>
                         @endif
                         @if($product && $product->shopee_url)
-                        <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-xl bg-[#f97316] text-white text-sm font-semibold hover:bg-[#ea580c] transition-colors shadow-md">
+                        <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-w-[160px] px-6 py-3 rounded-xl bg-[#f97316] text-white text-sm font-semibold hover:bg-[#ea580c] transition-all duration-300 shadow-md hover:shadow-xl text-center">
                             {{ __('pages.products.jus_arabic_gold.shopee') }}
                         </a>
                         @else
-                        <button class="px-6 py-2.5 rounded-xl bg-[#f97316] text-white text-sm font-semibold hover:bg-[#ea580c] transition-colors shadow-md" disabled>
+                        <button class="flex items-center justify-center min-w-[160px] px-6 py-3 rounded-xl bg-[#f97316]/50 text-white/50 cursor-not-allowed text-sm font-semibold text-center" disabled>
                             {{ __('pages.products.jus_arabic_gold.shopee') }}
                         </button>
                         @endif

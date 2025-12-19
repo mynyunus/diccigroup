@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
 
 class LanguageController extends Controller
 {
@@ -30,36 +29,15 @@ class LanguageController extends Controller
                 ], 400);
             }
             
-            // Get session configuration for consistency
-            $secure = config('session.secure', false);
-            $domain = config('session.domain');
-            $sameSite = config('session.same_site', 'lax');
-            
-            // Handle null domain - use null instead of empty string
-            // This allows cookie to work on current domain without subdomain restrictions
-            if ($domain === null || $domain === '') {
-                $domain = null;
-            }
-            
-            // Set cookie with proper configuration matching session settings
-            $cookie = Cookie::make(
-                'locale', 
-                $locale, 
-                365 * 24 * 60, // 1 year in minutes
-                '/', // path
-                $domain, // domain - match session domain (null for current domain)
-                $secure, // secure - match session secure setting
-                false, // httpOnly - allow JavaScript access
-                false, // raw
-                $sameSite // sameSite - match session sameSite
-            );
+            // Store locale in session (no cookies)
+            session(['locale' => $locale]);
             
             // Always return JSON for AJAX requests
             return response()->json([
                 'success' => true, 
                 'locale' => $locale,
                 'message' => 'Language switched successfully'
-            ])->withCookie($cookie);
+            ]);
             
         } catch (\Exception $e) {
             // Log error for debugging

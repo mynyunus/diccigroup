@@ -21,6 +21,8 @@ class CareerPositionResource extends Resource
     
     protected static ?string $navigationLabel = 'Kerjaya';
     
+    protected static ?int $navigationSort = 4;
+    
     protected static ?string $modelLabel = 'Jawatan';
     
     protected static ?string $pluralModelLabel = 'Jawatan';

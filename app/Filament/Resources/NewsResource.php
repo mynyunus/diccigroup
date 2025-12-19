@@ -20,6 +20,8 @@ class NewsResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-newspaper';
 
     protected static ?string $navigationLabel = 'Berita';
+    
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $pluralLabel = 'Berita';
 
