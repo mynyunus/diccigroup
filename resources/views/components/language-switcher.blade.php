@@ -225,16 +225,18 @@ function switchLanguage(locale) {
         return;
     }
 
-    // Send AJAX request
+    // Send AJAX request with both CSRF token headers
+    // Laravel checks both X-CSRF-TOKEN and X-XSRF-TOKEN headers
     fetch(routeUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'X-CSRF-TOKEN': csrfToken,
+            'X-XSRF-TOKEN': csrfToken, // Laravel also accepts this header
             'Accept': 'application/json',
         },
         body: JSON.stringify({ locale: locale }),
-        credentials: 'same-origin'
+        credentials: 'include' // Use 'include' instead of 'same-origin' for better cookie handling
     })
     .then(response => {
         console.log('Language switch response status:', response.status);

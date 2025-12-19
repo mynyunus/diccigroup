@@ -14,6 +14,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
         ]);
+        
+        // Use custom CSRF middleware that excludes language switch route
+        $middleware->validateCsrfTokens(except: [
+            'language/switch',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
