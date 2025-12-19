@@ -35,7 +35,7 @@
                     <div class="team-member-card bg-white border-2 border-slate-200 rounded-2xl overflow-hidden hover:shadow-2xl hover:border-[#D6B467]/50 transition-all duration-300 card-animate hover-lift {{ $index > 0 ? 'delay-' . ($index * 100) : '' }} group flex flex-col h-full">
                         @if($member->image)
                         <div class="relative w-full bg-transparent flex items-center justify-center p-4 flex-shrink-0">
-                            <img src="{{ asset($member->image) }}" 
+                            <img src="{{ str_starts_with($member->image, 'storage/') || str_starts_with($member->image, 'img/') ? asset($member->image) : asset('storage/' . $member->image) }}" 
                                  alt="{{ $member->getTranslated('name') }}" 
                                  class="w-full h-auto max-h-80 object-contain group-hover:scale-105 transition-transform duration-500">
                         </div>

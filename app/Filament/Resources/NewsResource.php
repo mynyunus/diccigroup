@@ -116,6 +116,7 @@ class NewsResource extends Resource
                                         Forms\Components\FileUpload::make('image')
                                             ->label('Gambar Utama')
                                             ->image()
+                                            ->disk('public')
                                             ->directory('news')
                                             ->imageEditor()
                                             ->imageResizeMode('cover')

@@ -21,7 +21,7 @@
             <!-- Image Section -->
             @if($popOut->image)
             <div class="relative w-full lg:w-1/2 h-56 sm:h-64 lg:h-auto overflow-hidden bg-gradient-to-br from-[#0A3D45]/10 to-slate-50 flex-shrink-0">
-                <img src="{{ asset($popOut->image) }}" 
+                <img src="{{ str_starts_with($popOut->image, 'storage/') || str_starts_with($popOut->image, 'img/') ? asset($popOut->image) : asset('storage/' . $popOut->image) }}" 
                      alt="{{ $popOut->getTranslated('title') }}"
                      class="w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>

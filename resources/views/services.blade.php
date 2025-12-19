@@ -28,7 +28,7 @@
                 @foreach($products as $index => $product)
                 <div class="bg-white border-2 border-slate-200 rounded-2xl overflow-hidden hover:shadow-2xl hover:border-[#D6B467]/50 transition-all duration-300 card-animate hover-lift {{ $index > 0 ? 'delay-' . ($index * 100) : '' }} group">
                     <div class="relative w-full h-64 overflow-hidden bg-transparent">
-                        <img src="{{ asset($product->image) }}" 
+                        <img src="{{ str_starts_with($product->image, 'storage/') || str_starts_with($product->image, 'img/') ? asset($product->image) : asset('storage/' . $product->image) }}" 
                              alt="{{ $product->name }}" 
                              class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
                     </div>

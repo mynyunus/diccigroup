@@ -201,6 +201,7 @@ class ProductResource extends Resource
                                         Forms\Components\FileUpload::make('image')
                                             ->label('Gambar Produk')
                                             ->image()
+                                            ->disk('public')
                                             ->directory('produk_img')
                                             ->visibility('public')
                                             ->columnSpanFull(),

@@ -67,6 +67,7 @@ class TeamMemberResource extends Resource
                         Forms\Components\FileUpload::make('image')
                             ->label('Gambar')
                             ->image()
+                            ->disk('public')
                             ->directory('team_png')
                             ->visibility('public')
                             ->helperText('Jika tidak ada gambar, sistem akan guna initials dengan gradient background')

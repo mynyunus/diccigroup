@@ -110,6 +110,7 @@ class PopOutResource extends Resource
                                         Forms\Components\FileUpload::make('image')
                                             ->label('Gambar')
                                             ->image()
+                                            ->disk('public')
                                             ->directory('pop_outs')
                                             ->visibility('public')
                                             ->helperText('Gambar untuk pop out')

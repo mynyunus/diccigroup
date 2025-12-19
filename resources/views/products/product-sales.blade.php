@@ -24,7 +24,7 @@
                 <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start mb-12 animate-on-scroll fade-in">
                     <div class="bg-white/80 border border-slate-200 rounded-2xl p-6 lg:p-8 shadow-sm flex flex-col items-center justify-center">
                         <div class="relative w-full max-w-sm aspect-[4/5] flex items-center justify-center">
-                            <img src="{{ $product && $product->image ? asset($product->image) : asset('img/produk_img/Jag.jpeg') }}" 
+                            <img src="{{ $product && $product->image ? (str_starts_with($product->image, 'storage/') || str_starts_with($product->image, 'img/') ? asset($product->image) : asset('storage/' . $product->image)) : asset('img/produk_img/Jag.jpeg') }}" 
                                  alt="{{ $product ? $product->getTranslated('name') : 'Product' }}" 
                                  class="w-full h-full object-contain drop-shadow-xl">
                         </div>

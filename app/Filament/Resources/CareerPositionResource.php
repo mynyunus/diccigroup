@@ -144,6 +144,7 @@ class CareerPositionResource extends Resource
                                         Forms\Components\FileUpload::make('image')
                                             ->label('Gambar')
                                             ->image()
+                                            ->disk('public')
                                             ->directory('career_positions')
                                             ->visibility('public')
                                             ->helperText('Gambar untuk career card')
