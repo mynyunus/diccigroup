@@ -23,5 +23,11 @@ return [
         'greeting' => 'Hi Selamat Datang',
     ],
     'coming_soon' => 'Akan Datang',
+    'error' => 'Ralat',
+    'page_not_found' => 'Halaman Tidak Dijumpai',
+    'page_not_found_description' => 'Maaf, halaman yang anda cari tidak wujud atau telah dipindahkan.',
+    'back_to_home' => 'Kembali ke Laman Utama',
+    'go_back' => 'Kembali',
+    'quick_links' => 'Pautan Pantas',
 ];
 

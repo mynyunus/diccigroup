@@ -167,19 +167,45 @@ function switchLanguage(locale) {
     // Prevent multiple clicks
     if (button.disabled) return;
     
-    // Check CSRF token
+    // Check CSRF token - try multiple methods
+    let csrfToken = null;
+    
+    // Method 1: Check meta tag
     const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
-    if (!csrfTokenMeta) {
-        console.error('CSRF token meta tag not found');
-        alert('Security token not found. Please refresh the page and try again.');
-        return;
+    if (csrfTokenMeta) {
+        csrfToken = csrfTokenMeta.getAttribute('content');
     }
     
-    const csrfToken = csrfTokenMeta.getAttribute('content');
+    // Method 2: Check if token is in window (if set by Laravel)
+    if (!csrfToken && window.Laravel && window.Laravel.csrfToken) {
+        csrfToken = window.Laravel.csrfToken;
+    }
+    
+    // Method 3: Try to get from cookie (Laravel stores it as XSRF-TOKEN)
     if (!csrfToken) {
-        console.error('CSRF token is empty');
-        alert('Security token is missing. Please refresh the page and try again.');
-        return;
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.startsWith('XSRF-TOKEN=')) {
+                csrfToken = decodeURIComponent(cookie.substring('XSRF-TOKEN='.length));
+                break;
+            }
+        }
+    }
+    
+    // If still no token, try to get from form if exists
+    if (!csrfToken) {
+        const csrfInput = document.querySelector('input[name="_token"]');
+        if (csrfInput) {
+            csrfToken = csrfInput.value;
+        }
+    }
+    
+    // Final check - if still no token, show error but don't block (route is excluded from CSRF)
+    if (!csrfToken) {
+        console.warn('CSRF token not found, but continuing as route is excluded from CSRF verification');
+        // Continue anyway since route is excluded from CSRF
+        csrfToken = '';
     }
     
     // Show loading state on all language switchers
@@ -212,18 +238,24 @@ function switchLanguage(locale) {
         return;
     }
 
-    // Send AJAX request with both CSRF token headers
-    // Laravel checks both X-CSRF-TOKEN and X-XSRF-TOKEN headers
+    // Send AJAX request
+    // Note: Route is excluded from CSRF verification, so token is optional
+    const headers = {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+    };
+    
+    // Add CSRF token if available (optional since route is excluded)
+    if (csrfToken) {
+        headers['X-CSRF-TOKEN'] = csrfToken;
+        headers['X-XSRF-TOKEN'] = csrfToken;
+    }
+    
     fetch(routeUrl, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': csrfToken,
-            'X-XSRF-TOKEN': csrfToken, // Laravel also accepts this header
-            'Accept': 'application/json',
-        },
+        headers: headers,
         body: JSON.stringify({ locale: locale }),
-        credentials: 'include' // Use 'include' instead of 'same-origin' for better cookie handling
+        credentials: 'include'
     })
     .then(response => {
         console.log('Language switch response status:', response.status);
