@@ -57,8 +57,8 @@
                             </div>
                             <div>
                                 <h3 class="font-bold text-lg text-slate-900 mb-2">{{ __('pages.contact.phone_label') }}</h3>
-                                <a href="tel:+60123456789" class="text-slate-600 hover:text-[#D6B467] transition-colors text-base">
-                                    +60 12-345 6789
+                                <a href="tel:+60199004687" class="text-slate-600 hover:text-[#D6B467] transition-colors text-base">
+                                    +60 19-900 4687
                                 </a>
                             </div>
                         </div>
