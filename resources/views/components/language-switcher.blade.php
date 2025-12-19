@@ -167,6 +167,21 @@ function switchLanguage(locale) {
     // Prevent multiple clicks
     if (button.disabled) return;
     
+    // Check CSRF token
+    const csrfTokenMeta = document.querySelector('meta[name="csrf-token"]');
+    if (!csrfTokenMeta) {
+        console.error('CSRF token meta tag not found');
+        alert('Security token not found. Please refresh the page and try again.');
+        return;
+    }
+    
+    const csrfToken = csrfTokenMeta.getAttribute('content');
+    if (!csrfToken) {
+        console.error('CSRF token is empty');
+        alert('Security token is missing. Please refresh the page and try again.');
+        return;
+    }
+    
     // Show loading state on all language switchers
     const allSwitchers = document.querySelectorAll('.language-switcher');
     allSwitchers.forEach(switcher => {
@@ -194,41 +209,11 @@ function switchLanguage(locale) {
     // Don't set domain in JavaScript - let server handle it based on SESSION_DOMAIN config
     document.cookie = cookieString;
 
-    // Send AJAX request
-    fetch('{{ route("language.switch") }}', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'Accept': 'application/json',
-        },
-        body: JSON.stringify({ locale: locale }),
-        credentials: 'same-origin'
-    })
-    .then(response => {
-        if (!response.ok) {
-            // Log response details for debugging
-            console.error('Language switch failed:', response.status, response.statusText);
-            return response.text().then(text => {
-                console.error('Response body:', text);
-                throw new Error(`Network response was not ok: ${response.status}`);
-            });
-        }
-        return response.json();
-    })
-    .then(data => {
-        if (data.success) {
-            // Small delay to ensure cookie is set, then reload
-            setTimeout(() => {
-                window.location.reload();
-            }, 100);
-        } else {
-            console.error('Language switch failed:', data.message || 'Unknown error');
-            throw new Error(data.message || 'Language switch failed');
-        }
-    })
-    .catch(error => {
-        console.error('Language switch error:', error);
+    // Get route URL
+    const routeUrl = '{{ route("language.switch") }}';
+    if (!routeUrl || routeUrl.trim() === '' || routeUrl.includes('language.switch')) {
+        console.error('Language switch route not found:', routeUrl);
+        alert('Language switch route not configured. Please refresh the page.');
         // Restore button states
         allSwitchers.forEach(switcher => {
             const btn = switcher.querySelector('.language-switcher-btn');
@@ -237,8 +222,89 @@ function switchLanguage(locale) {
                 btn.style.opacity = '1';
             }
         });
-        // Show user-friendly error message
-        alert('Failed to switch language. Please try again or refresh the page.');
+        return;
+    }
+
+    // Send AJAX request
+    fetch(routeUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json',
+        },
+        body: JSON.stringify({ locale: locale }),
+        credentials: 'same-origin'
+    })
+    .then(response => {
+        console.log('Language switch response status:', response.status);
+        
+        if (!response.ok) {
+            // Log response details for debugging
+            console.error('Language switch failed:', response.status, response.statusText);
+            return response.text().then(text => {
+                console.error('Response body:', text);
+                let errorMessage = `Network error (${response.status})`;
+                
+                // Try to parse as JSON for better error message
+                try {
+                    const errorData = JSON.parse(text);
+                    if (errorData.message) {
+                        errorMessage = errorData.message;
+                    }
+                } catch (e) {
+                    // Not JSON, use text as is
+                    if (text && text.length < 200) {
+                        errorMessage = text;
+                    }
+                }
+                
+                throw new Error(errorMessage);
+            });
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log('Language switch response data:', data);
+        
+        if (data && data.success) {
+            // Small delay to ensure cookie is set, then reload
+            setTimeout(() => {
+                window.location.reload();
+            }, 100);
+        } else {
+            const errorMsg = (data && data.message) ? data.message : 'Language switch failed';
+            console.error('Language switch failed:', errorMsg);
+            throw new Error(errorMsg);
+        }
+    })
+    .catch(error => {
+        console.error('Language switch error:', error);
+        console.error('Error details:', {
+            message: error.message,
+            stack: error.stack,
+            routeUrl: routeUrl,
+            locale: locale,
+            csrfToken: csrfToken ? 'present' : 'missing'
+        });
+        
+        // Restore button states
+        allSwitchers.forEach(switcher => {
+            const btn = switcher.querySelector('.language-switcher-btn');
+            if (btn) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        });
+        
+        // Show user-friendly error message with more details
+        let userMessage = 'Failed to switch language. ';
+        if (error.message) {
+            userMessage += error.message;
+        } else {
+            userMessage += 'Please try again or refresh the page.';
+        }
+        alert(userMessage);
     });
 }
 </script>

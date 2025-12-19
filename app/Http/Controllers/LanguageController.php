@@ -9,13 +9,37 @@ class LanguageController extends Controller
 {
     public function switch(Request $request)
     {
-        $locale = $request->input('locale');
-
-        if (in_array($locale, config('app.locales', ['ms', 'en']))) {
+        try {
+            $locale = $request->input('locale');
+            
+            // Validate locale
+            if (!$locale) {
+                return response()->json([
+                    'success' => false, 
+                    'message' => 'Locale parameter is required'
+                ], 400);
+            }
+            
+            // Get allowed locales from config or use default
+            $allowedLocales = config('app.locales', ['ms', 'en']);
+            
+            if (!in_array($locale, $allowedLocales)) {
+                return response()->json([
+                    'success' => false, 
+                    'message' => 'Invalid locale. Allowed: ' . implode(', ', $allowedLocales)
+                ], 400);
+            }
+            
             // Get session configuration for consistency
             $secure = config('session.secure', false);
             $domain = config('session.domain');
             $sameSite = config('session.same_site', 'lax');
+            
+            // Handle null domain - use null instead of empty string
+            // This allows cookie to work on current domain without subdomain restrictions
+            if ($domain === null || $domain === '') {
+                $domain = null;
+            }
             
             // Set cookie with proper configuration matching session settings
             $cookie = Cookie::make(
@@ -23,7 +47,7 @@ class LanguageController extends Controller
                 $locale, 
                 365 * 24 * 60, // 1 year in minutes
                 '/', // path
-                $domain, // domain - match session domain
+                $domain, // domain - match session domain (null for current domain)
                 $secure, // secure - match session secure setting
                 false, // httpOnly - allow JavaScript access
                 false, // raw
@@ -36,9 +60,19 @@ class LanguageController extends Controller
                 'locale' => $locale,
                 'message' => 'Language switched successfully'
             ])->withCookie($cookie);
+            
+        } catch (\Exception $e) {
+            // Log error for debugging
+            \Log::error('Language switch error: ' . $e->getMessage(), [
+                'locale' => $request->input('locale'),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
+            return response()->json([
+                'success' => false, 
+                'message' => 'An error occurred while switching language: ' . $e->getMessage()
+            ], 500);
         }
-
-        return response()->json(['success' => false, 'message' => 'Invalid locale'], 400);
     }
 }
 
