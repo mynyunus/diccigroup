@@ -182,8 +182,17 @@ function switchLanguage(locale) {
     });
 
     // Set cookie immediately for instant feedback
+    // Note: Server response will set cookie properly with correct domain/secure settings
+    // This is just for instant feedback - server cookie will override if different
     const maxAge = 365 * 24 * 60 * 60; // 1 year in seconds
-    document.cookie = `locale=${locale}; path=/; max-age=${maxAge}; SameSite=Lax`;
+    const isSecure = window.location.protocol === 'https:';
+    
+    let cookieString = `locale=${locale}; path=/; max-age=${maxAge}; SameSite=Lax`;
+    if (isSecure) {
+        cookieString += '; Secure';
+    }
+    // Don't set domain in JavaScript - let server handle it based on SESSION_DOMAIN config
+    document.cookie = cookieString;
 
     // Send AJAX request
     fetch('{{ route("language.switch") }}', {
@@ -198,7 +207,12 @@ function switchLanguage(locale) {
     })
     .then(response => {
         if (!response.ok) {
-            throw new Error('Network response was not ok');
+            // Log response details for debugging
+            console.error('Language switch failed:', response.status, response.statusText);
+            return response.text().then(text => {
+                console.error('Response body:', text);
+                throw new Error(`Network response was not ok: ${response.status}`);
+            });
         }
         return response.json();
     })
@@ -209,11 +223,12 @@ function switchLanguage(locale) {
                 window.location.reload();
             }, 100);
         } else {
-            throw new Error('Language switch failed');
+            console.error('Language switch failed:', data.message || 'Unknown error');
+            throw new Error(data.message || 'Language switch failed');
         }
     })
     .catch(error => {
-        console.error('Error:', error);
+        console.error('Language switch error:', error);
         // Restore button states
         allSwitchers.forEach(switcher => {
             const btn = switcher.querySelector('.language-switcher-btn');
@@ -222,6 +237,8 @@ function switchLanguage(locale) {
                 btn.style.opacity = '1';
             }
         });
+        // Show user-friendly error message
+        alert('Failed to switch language. Please try again or refresh the page.');
     });
 }
 </script>

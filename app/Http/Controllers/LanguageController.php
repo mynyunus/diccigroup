@@ -12,17 +12,22 @@ class LanguageController extends Controller
         $locale = $request->input('locale');
 
         if (in_array($locale, config('app.locales', ['ms', 'en']))) {
-            // Set cookie with proper configuration
+            // Get session configuration for consistency
+            $secure = config('session.secure', false);
+            $domain = config('session.domain');
+            $sameSite = config('session.same_site', 'lax');
+            
+            // Set cookie with proper configuration matching session settings
             $cookie = Cookie::make(
                 'locale', 
                 $locale, 
                 365 * 24 * 60, // 1 year in minutes
                 '/', // path
-                null, // domain
-                false, // secure
-                false, // httpOnly
+                $domain, // domain - match session domain
+                $secure, // secure - match session secure setting
+                false, // httpOnly - allow JavaScript access
                 false, // raw
-                'Lax' // sameSite
+                $sameSite // sameSite - match session sameSite
             );
             
             // Always return JSON for AJAX requests

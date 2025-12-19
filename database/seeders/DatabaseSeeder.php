@@ -17,10 +17,14 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'admin@diccigroup.local',
-        ]);
+        // Create admin user if not exists
+        User::firstOrCreate(
+            ['email' => 'admin@diccigroup.local'],
+            [
+                'name' => 'Admin',
+                'password' => \Hash::make('password'), // Default password, should be changed
+            ]
+        );
 
         $this->call([
             NewsSeeder::class,
