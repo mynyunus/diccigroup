@@ -62,7 +62,7 @@
                 
                 <!-- Right Side - Image and Prestasi Syarikat Card -->
                 <div class="relative animate-on-scroll slide-in-right">
-                    <div class="absolute inset-0 bg-gradient-to-tr from-[#0A3D45]/20 via-transparent to-[#D6B467]/20 rounded-3xl blur-2xl opacity-70"></div>
+                    <div class="absolute inset-0 bg-gradient-to-tr from-[#0A3D45]/20 via-transparent to-[#D6B467]/20 rounded-3xl blur-2xl opacity-70 pointer-events-none"></div>
                     <div class="max-w-full lg:max-w-[75%] mx-auto space-y-5 lg:space-y-4">
                         <!-- Image Card -->
                         <div class="relative rounded-3xl shadow-xl border border-slate-100 overflow-hidden aspect-[4/3] lg:aspect-[16/9]">
@@ -119,7 +119,7 @@
                     </div>
                     
                     <!-- Buttons - Mobile/Tablet Only (Below Prestasi Syarikat Card, Outside Card) -->
-                    <div class="lg:hidden flex flex-col sm:flex-row gap-4 mt-6 px-4 sm:px-0">
+                    <div class="lg:hidden flex flex-col sm:flex-row gap-4 mt-6 px-4 sm:px-0 relative z-10">
                         <a href="{{ route('contact') }}"
                            class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-[#0A3D45] text-white font-semibold shadow-md hover:bg-[#072a30] hover:shadow-lg transition-all duration-300 transform hover:scale-105">
                             {{ __('common.buttons.contact_us') }}
