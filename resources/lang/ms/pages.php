@@ -45,19 +45,19 @@ return [
             'description' => 'Dicci Group mempunyai beberapa anak syarikat yang mengkhususkan dalam bidang masing-masing untuk memberikan perkhidmatan terbaik kepada pelanggan.',
             'flux' => [
                 'name' => 'Dicci Flux',
-                'description' => 'Khas untuk memarketkan dan memeraketingkan semua produk daripada Dicci Group.',
+                'description' => 'Membantu meningkatkan kesedaran masyarakat tentang kewujudan & penggunaan produk sunnah modern sebagai solusi kesihatan harian yang lebih praktikal dan relevan.',
             ],
             'impact' => [
                 'name' => 'Dicci Impact',
-                'description' => 'Khas untuk menjaga semua seller atau networking Dicci Group.',
+                'description' => 'Membantu pengedar berkembang dengan stabil dalam ekosistem yang lestari.',
             ],
             'hub' => [
                 'name' => 'Dicci Hub',
-                'description' => 'Khas untuk menguruskan produk dan pos produk Dicci Group.',
+                'description' => 'Mengeluarkan produk timur tengah (sunnah) yang berinovatif sesuai dengan permintaan pasaran semasa yang melengkapi keperluan kesihatan harian pengguna di dalam Malaysia.',
             ],
             'empyre' => [
                 'name' => 'Dicci Empyre',
-                'description' => 'Khas untuk menjaga CRM repeat order dan hubungan dengan pelanggan.',
+                'description' => 'Membina hubungan jangka panjang dengan pelanggan melalui pengalaman perkhidmatan yang konsisten, berkualiti dan dipercayai.',
             ],
         ],
         'cta' => [
@@ -90,11 +90,11 @@ return [
         'mission_vision' => [
             'mission' => [
                 'label' => 'Misi Kami',
-                'description' => 'Membawa produk kesihatan berkualiti tinggi berasaskan ramuan tradisional Timur Tengah kepada semua lapisan masyarakat Malaysia dengan mengekalkan kualiti, keaslian, dan keberkesanan produk.',
+                'description' => 'Menyebarkan ilmu dan membina kepercayaan tentang cara hidup sihat yang diinspirasi daripada amalan kesihatan Timur Tengah.',
             ],
             'vision' => [
                 'label' => 'Visi Kami',
-                'description' => 'Menjadi syarikat terkemuka dan dipercayai dalam industri produk kesihatan tradisional di Malaysia, dengan menjadi pilihan utama masyarakat untuk produk kesihatan berkualiti tinggi.',
+                'description' => 'Kami membayangkan dunia di mana bahan-bahan dari Timur Tengah menjadi pilihan semula jadi selain perubatan moden.',
             ],
             'core_values' => [
                 'label' => 'Nilai Teras',
@@ -118,34 +118,38 @@ return [
             'title' => 'Anak Syarikat Kami',
             'flux' => [
                 'name' => 'Dicci Flux',
-                'description' => 'Khas untuk memarketkan dan memeraketingkan semua produk daripada Dicci Group.',
+                'description' => 'Membantu meningkatkan kesedaran masyarakat tentang kewujudan & penggunaan produk sunnah modern sebagai solusi kesihatan harian yang lebih praktikal dan relevan.',
             ],
             'impact' => [
                 'name' => 'Dicci Impact',
-                'description' => 'Khas untuk menjaga semua seller atau networking Dicci Group.',
+                'description' => 'Membantu pengedar berkembang dengan stabil dalam ekosistem yang lestari.',
             ],
             'hub' => [
                 'name' => 'Dicci Hub',
-                'description' => 'Khas untuk menguruskan produk dan pos produk Dicci Group.',
+                'description' => 'Mengeluarkan produk timur tengah (sunnah) yang berinovatif sesuai dengan permintaan pasaran semasa yang melengkapi keperluan kesihatan harian pengguna di dalam Malaysia.',
             ],
             'empyre' => [
                 'name' => 'Dicci Empyre',
-                'description' => 'Khas untuk menjaga CRM repeat order dan hubungan dengan pelanggan.',
+                'description' => 'Membina hubungan jangka panjang dengan pelanggan melalui pengalaman perkhidmatan yang konsisten, berkualiti dan dipercayai.',
             ],
         ],
         'values' => [
             'title' => 'Nilai-nilai kami',
-            'quality' => [
-                'title' => 'Kualiti',
-                'description' => 'Kami komited untuk memberikan produk berkualiti tinggi dengan mengekalkan standard yang ketat dalam setiap aspek operasi.',
+            'integrity' => [
+                'title' => 'Integriti',
+                'description' => 'Kami mengamalkan integriti yang tinggi dalam setiap aspek operasi syarikat, memastikan ketelusan dan kejujuran dalam semua urusan perniagaan.',
             ],
-            'authenticity' => [
-                'title' => 'Keaslian',
-                'description' => 'Kami memastikan semua produk menggunakan ramuan asli dari Timur Tengah tanpa kompromi terhadap kualiti dan keberkesanan.',
+            'innovative' => [
+                'title' => 'Inovatif',
+                'description' => 'Kami sentiasa mencari cara baharu dan kreatif untuk meningkatkan produk dan perkhidmatan kami, menggabungkan amalan tradisional dengan inovasi moden.',
             ],
-            'commitment' => [
-                'title' => 'Komitmen',
-                'description' => 'Kami berkomitmen untuk memberikan perkhidmatan terbaik dan memastikan kepuasan pelanggan adalah keutamaan utama kami.',
+            'responsible' => [
+                'title' => 'Bertanggungjawab',
+                'description' => 'Kami bertanggungjawab terhadap kualiti produk, kesihatan pelanggan, dan kesan positif kepada masyarakat dan alam sekitar.',
+            ],
+            'efficient' => [
+                'title' => 'Efisien',
+                'description' => 'Kami mengutamakan kecekapan dalam operasi harian untuk memastikan perkhidmatan yang pantas dan berkualiti kepada pelanggan kami.',
             ],
         ],
     ],

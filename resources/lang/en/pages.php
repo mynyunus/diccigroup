@@ -45,19 +45,19 @@ return [
             'description' => 'Dicci Group has several subsidiaries that specialize in their respective fields to provide the best services to customers.',
             'flux' => [
                 'name' => 'Dicci Flux',
-                'description' => 'Specialized in marketing and remarketing all products from Dicci Group.',
+                'description' => 'Helping to raise public awareness about the existence & use of modern sunnah products as a more practical and relevant daily health solution.',
             ],
             'impact' => [
                 'name' => 'Dicci Impact',
-                'description' => 'Specialized in managing all sellers or networking of Dicci Group.',
+                'description' => 'Helping distributors grow steadily within a sustainable ecosystem.',
             ],
             'hub' => [
                 'name' => 'Dicci Hub',
-                'description' => 'Specialized in managing products and product shipping for Dicci Group.',
+                'description' => 'Producing innovative Middle Eastern (sunnah) products that meet current market demands and complement the daily health needs of users in Malaysia.',
             ],
             'empyre' => [
                 'name' => 'Dicci Empyre',
-                'description' => 'Specialized in managing CRM repeat orders and customer relationships.',
+                'description' => 'Building long-term relationships with customers through consistent, quality and trusted service experiences.',
             ],
         ],
         'cta' => [
@@ -90,11 +90,11 @@ return [
         'mission_vision' => [
             'mission' => [
                 'label' => 'Our Mission',
-                'description' => 'To bring high-quality health products based on traditional Middle Eastern ingredients to all segments of Malaysian society while maintaining product quality, authenticity, and effectiveness.',
+                'description' => 'To spread knowledge and build trust about healthy living inspired by Middle Eastern health practices.',
             ],
             'vision' => [
                 'label' => 'Our Vision',
-                'description' => 'To become a leading and trusted company in the traditional health products industry in Malaysia, becoming the primary choice for high-quality health products.',
+                'description' => 'We envision a world where Middle Eastern ingredients become a natural choice alongside modern medicine.',
             ],
             'core_values' => [
                 'label' => 'Core Values',
@@ -118,34 +118,38 @@ return [
             'title' => 'Our Subsidiaries',
             'flux' => [
                 'name' => 'Dicci Flux',
-                'description' => 'Specialized in marketing and remarketing all products from Dicci Group.',
+                'description' => 'Helping to raise public awareness about the existence & use of modern sunnah products as a more practical and relevant daily health solution.',
             ],
             'impact' => [
                 'name' => 'Dicci Impact',
-                'description' => 'Specialized in managing all sellers or networking of Dicci Group.',
+                'description' => 'Helping distributors grow steadily within a sustainable ecosystem.',
             ],
             'hub' => [
                 'name' => 'Dicci Hub',
-                'description' => 'Specialized in managing products and product shipping for Dicci Group.',
+                'description' => 'Producing innovative Middle Eastern (sunnah) products that meet current market demands and complement the daily health needs of users in Malaysia.',
             ],
             'empyre' => [
                 'name' => 'Dicci Empyre',
-                'description' => 'Specialized in managing CRM repeat orders and customer relationships.',
+                'description' => 'Building long-term relationships with customers through consistent, quality and trusted service experiences.',
             ],
         ],
         'values' => [
             'title' => 'Our Values',
-            'quality' => [
-                'title' => 'Quality',
-                'description' => 'We are committed to providing high-quality products by maintaining strict standards in every aspect of operations.',
+            'integrity' => [
+                'title' => 'Integrity',
+                'description' => 'We practice high integrity in every aspect of company operations, ensuring transparency and honesty in all business dealings.',
             ],
-            'authenticity' => [
-                'title' => 'Authenticity',
-                'description' => 'We ensure all products use authentic ingredients from the Middle East without compromising quality and effectiveness.',
+            'innovative' => [
+                'title' => 'Innovative',
+                'description' => 'We constantly seek new and creative ways to improve our products and services, combining traditional practices with modern innovation.',
             ],
-            'commitment' => [
-                'title' => 'Commitment',
-                'description' => 'We are committed to providing the best service and ensuring customer satisfaction is our top priority.',
+            'responsible' => [
+                'title' => 'Responsible',
+                'description' => 'We are responsible for product quality, customer health, and positive impact on society and the environment.',
+            ],
+            'efficient' => [
+                'title' => 'Efficient',
+                'description' => 'We prioritize efficiency in daily operations to ensure fast and quality service to our customers.',
             ],
         ],
     ],
