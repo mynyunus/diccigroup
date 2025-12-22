@@ -74,6 +74,13 @@
                         </article>
                     @endforeach
                 </div>
+                
+                <!-- Pagination -->
+                @if ($news->hasPages())
+                    <div class="mt-12 flex justify-center">
+                        {{ $news->links() }}
+                    </div>
+                @endif
             @endif
         </div>
     </section>

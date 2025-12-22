@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "optimize": "npm run build && echo '✅ Assets optimized for production'"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

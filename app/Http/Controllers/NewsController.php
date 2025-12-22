@@ -13,7 +13,7 @@ class NewsController extends Controller
             ->where('status', 'published')
             ->orderByDesc('published_at')
             ->orderByDesc('created_at')
-            ->get();
+            ->paginate(12); // Add pagination for better performance
 
         return view('news.index', compact('news'));
     }
